@@ -17,36 +17,51 @@ function renderBinaryPage() {
 }
 
 describe('BinaryPage', () => {
-  it('shows the Why Binary explainer intro, mode guide in top panel, and rotating fun facts', () => {
+  it('renders unified header with Help (?) panel and collapsed More section', () => {
     renderBinaryPage();
 
+    expect(screen.getByRole('heading', { name: 'Learn Binary' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    // Guide, how-to steps, and fun facts live inside Help (?)
+    fireEvent.click(screen.getByRole('button', { name: /help and fun facts/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(screen.getByText('Why does Binary matter?')).toBeInTheDocument();
     expect(screen.getByText('How Explore Mode Works')).toBeInTheDocument();
     expect(screen.getByText('Fun Fact 1/5')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /got it/i }));
-    expect(screen.getByText('Experiment with the 8 switches!')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /close help/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('updates monitor output when flipping switches and supports keyboard shortcuts', () => {
+  it('numbers switches from the right (Key 1 on 1) and lets a kid make 5 right away', () => {
     renderBinaryPage();
 
-    const onesSwitch = screen.getByRole('switch', { name: /value 1,/i });
-    const eightsSwitch = screen.getByRole('switch', { name: /value 8,/i });
+    // Key 1 maps to value 1 (rightmost); Key 3 maps to value 4
+    const onesSwitch = screen.getByRole('switch', { name: /key 1, value 1,/i });
+    const foursSwitch = screen.getByRole('switch', { name: /key 3, value 4,/i });
+    const topLeftSwitch = screen.getByRole('switch', { name: /key 8, value 128,/i });
 
+    expect(topLeftSwitch).toBeInTheDocument();
+    fireEvent.click(foursSwitch);
     fireEvent.click(onesSwitch);
-    fireEvent.click(eightsSwitch);
 
-    expect(screen.getByText('8 + 1 = 9')).toBeInTheDocument();
-    expect(screen.getByText('00001001')).toBeInTheDocument();
+    expect(screen.getByText('4 + 1 = 5')).toBeInTheDocument();
+    expect(screen.getByText('00000101')).toBeInTheDocument();
 
+    // Keyboard shortcut '1' toggles value 1 from the right; 'r' resets
+    fireEvent.keyDown(window, { key: '1' });
+    expect(screen.getByText('00000100')).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'r' });
     expect(screen.getByText('00000000')).toBeInTheDocument();
   });
 
-  it('handles decimal/binary input edge cases cleanly and normalizes on blur', () => {
+  it('keeps typing inputs inside More and normalizes leading zeros on blur', () => {
     renderBinaryPage();
 
+    expect(screen.queryByLabelText('Decimal number input')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /more/i }));
     const decimalInput = screen.getByLabelText('Decimal number input');
     fireEvent.change(decimalInput, { target: { value: '0042' } });
 
@@ -60,15 +75,14 @@ describe('BinaryPage', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('255');
   });
 
-  it('completes a Make Binary Number challenge and supports Decode Binary in both directions', () => {
+  it('completes Make and Decode modes in both directions', () => {
     const { store } = renderBinaryPage();
 
-    fireEvent.click(screen.getByRole('button', { name: /2\. make binary number/i }));
-    expect(screen.getByText('How Make Binary Number Works')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /2\. make/i }));
     const target = store.getState().binary.targetNumber ?? 0;
     expect(target).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByRole('button', { name: /need a hint/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^hint$/i }));
     expect(screen.getByText(/you have 0/i)).toBeInTheDocument();
 
     const targetBits = target.toString(2).padStart(8, '0');
@@ -85,13 +99,12 @@ describe('BinaryPage', () => {
     expect(store.getState().binary.solvedCount).toBe(1);
     expect(screen.getByRole('button', { name: /next puzzle/i })).toBeInTheDocument();
 
-    // Switch to Decode Binary: puzzle #2 alternates to decimal-to-binary since solvedCount === 1
-    fireEvent.click(screen.getByRole('button', { name: /3\. decode binary/i }));
-    expect(screen.getByText('How Decode Binary Works')).toBeInTheDocument();
+    // Switch to Decode: puzzle #2 alternates to decimal-to-binary
+    fireEvent.click(screen.getByRole('button', { name: /3\. decode/i }));
     const decodeTarget = store.getState().binary.targetNumber ?? 0;
     const direction = store.getState().binary.decodeDirection;
 
-    const answerInput = screen.getByLabelText('Decoded decimal answer');
+    const answerInput = screen.getByLabelText('Decoded answer');
     const expectedAnswer =
       direction === 'decimal-to-binary'
         ? decodeTarget.toString(2).padStart(8, '0')

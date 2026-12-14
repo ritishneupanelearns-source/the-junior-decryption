@@ -1,77 +1,46 @@
-import {
-  formatMorseSymbols,
-  MORSE_DIGITS,
-  MORSE_TREE_NODE_MAP,
-  MORSE_TREE_NODES,
-  type LetterTraceStep,
-  type MorseToken,
-} from '../logic/morseCode';
-import type { MorseMode } from '../logic/morseChallenges';
+import { MORSE_TREE_NODE_MAP, MORSE_TREE_NODES } from '../logic/morseCode';
+import { MORSE_COPY } from '../logic/morseCopy';
 import styles from './MorseChartDiagram.module.css';
 
 interface MorseChartDiagramProps {
-  mode: MorseMode;
-  tokens: readonly MorseToken[];
   activeChar: string | null;
   highlightedNodeIds: readonly string[];
-  traceSteps: readonly LetterTraceStep[];
-  hideSecretPreview: boolean;
   onSelectLetter: (letter: string) => void;
 }
 
 export function MorseChartDiagram({
-  mode,
-  tokens,
   activeChar,
   highlightedNodeIds,
-  traceSteps,
-  hideSecretPreview,
   onSelectLetter,
 }: MorseChartDiagramProps) {
   const highlightedSet = new Set(highlightedNodeIds);
-  const clickableTokens = tokens.filter((t) => !t.isWordGap);
 
   return (
     <section
       className="squircle-shadow-wrap"
-      aria-label="Receive Morse Chart and Live Code Generator Diagram"
+      aria-label="Interactive Receive Morse Chart"
     >
       <div className={`squircle-card ${styles.card}`}>
         <div className={styles.headerRow}>
-          <div>
-            <h2 className={styles.title}>Receive Morse Chart &amp; Code Generator</h2>
-            <p className={styles.subtitle}>
-              Start at the ★ star: step <strong>LEFT</strong> for a{' '}
-              <strong>Dash (—)</strong> pill, or step <strong>RIGHT / DOWN</strong> into a{' '}
-              <strong>Dot (•)</strong> circle. Tap any letter to hear it!
-            </p>
-          </div>
+          <p className={styles.chartInstruction}>{MORSE_COPY.chartInstruction}</p>
           <div className={styles.legend}>
             <span className={styles.legendItem}>
-              <span className={styles.legendDash} aria-hidden="true" /> Dash (—)
+              <span className={styles.legendDot} aria-hidden="true" /> Dot (•)
             </span>
             <span className={styles.legendItem}>
-              <span className={styles.legendDot} aria-hidden="true" /> Dot (•)
+              <span className={styles.legendDash} aria-hidden="true" /> Dash (—)
             </span>
           </div>
         </div>
 
-        {/* Receive Morse Branching Tree modeled after documentation chart */}
         <div className={styles.treeScroll}>
           <svg
-            viewBox="0 -14 920 352"
+            viewBox="0 -14 920 356"
             className={styles.treeSvg}
             role="group"
-            aria-label="Interactive Receive Morse branching tree"
+            aria-label="Receive Morse branching chart"
           >
-            <text x="200" y="0" className={styles.branchDirLabel} textAnchor="middle">
-              ← DASHES (—) START LEFT
-            </text>
-            <text x="690" y="0" className={styles.branchDirLabel} textAnchor="middle">
-              DOTS (•) START RIGHT →
-            </text>
-
-            {/* Connecting orthogonal branches drawn first under nodes */}
+            {/* Connecting orthogonal branches */}
             {MORSE_TREE_NODES.map((node) => {
               if (!node.parentId) {
                 return null;
@@ -82,24 +51,35 @@ export function MorseChartDiagram({
               }
               const edgeLit =
                 highlightedSet.has(node.id) && highlightedSet.has(parent.id);
-              const pathD =
-                parent.x === node.x || parent.y === node.y
-                  ? `M ${parent.x} ${parent.y} L ${node.x} ${node.y}`
-                  : `M ${parent.x} ${parent.y} L ${parent.x} ${node.y} L ${node.x} ${node.y}`;
+              const isStemBranch = parent.x !== node.x && parent.y !== node.y;
+              const pathD = isStemBranch
+                ? `M ${parent.x} ${parent.y} L ${parent.x} ${node.y} L ${node.x} ${node.y}`
+                : `M ${parent.x} ${parent.y} L ${node.x} ${node.y}`;
+
               return (
-                <path
-                  key={`edge-${parent.id}-${node.id}`}
-                  d={pathD}
-                  fill="none"
-                  className={edgeLit ? styles.edgeActive : styles.edge}
-                />
+                <g key={`edge-${parent.id}-${node.id}`}>
+                  <path
+                    d={pathD}
+                    fill="none"
+                    className={edgeLit ? styles.edgeActive : styles.edge}
+                  />
+                  {/* Explicit branch junction marker where R leaves the A–W stem */}
+                  {isStemBranch ? (
+                    <circle
+                      cx={parent.x}
+                      cy={node.y}
+                      r={5}
+                      className={edgeLit ? styles.junctionActive : styles.junction}
+                    />
+                  ) : null}
+                </g>
               );
             })}
 
             {/* Clickable Nodes */}
             {MORSE_TREE_NODES.map((node) => {
-              const isLit = highlightedSet.has(node.id);
-              const isSelected = activeChar === node.id;
+              const isOnActivePath = highlightedSet.has(node.id);
+              const isTargetNode = activeChar === node.id;
 
               if (node.kind === 'start') {
                 return (
@@ -143,9 +123,9 @@ export function MorseChartDiagram({
                         width={22}
                         height={34}
                         rx={11}
-                        className={`${styles.nodeShape} ${isLit ? styles.nodeLit : ''} ${
-                          isSelected ? styles.nodeSelected : ''
-                        }`}
+                        className={`${styles.nodeShape} ${
+                          isOnActivePath ? styles.nodePathActive : ''
+                        } ${isTargetNode ? styles.nodeSelected : ''}`}
                       />
                     ) : (
                       <rect
@@ -154,9 +134,9 @@ export function MorseChartDiagram({
                         width={40}
                         height={22}
                         rx={11}
-                        className={`${styles.nodeShape} ${isLit ? styles.nodeLit : ''} ${
-                          isSelected ? styles.nodeSelected : ''
-                        }`}
+                        className={`${styles.nodeShape} ${
+                          isOnActivePath ? styles.nodePathActive : ''
+                        } ${isTargetNode ? styles.nodeSelected : ''}`}
                       />
                     )
                   ) : (
@@ -164,16 +144,18 @@ export function MorseChartDiagram({
                       cx={node.x}
                       cy={node.y}
                       r={12}
-                      className={`${styles.nodeShape} ${isLit ? styles.nodeLit : ''} ${
-                        isSelected ? styles.nodeSelected : ''
-                      }`}
+                      className={`${styles.nodeShape} ${
+                        isOnActivePath ? styles.nodePathActive : ''
+                      } ${isTargetNode ? styles.nodeSelected : ''}`}
                     />
                   )}
                   <text
                     x={node.labelX}
                     y={node.labelY}
                     textAnchor="middle"
-                    className={`${styles.nodeLabel} ${isLit ? styles.nodeLabelLit : ''}`}
+                    className={`${styles.nodeLabel} ${
+                      isOnActivePath ? styles.nodeLabelActive : ''
+                    }`}
                   >
                     {node.label}
                   </text>
@@ -181,100 +163,6 @@ export function MorseChartDiagram({
               );
             })}
           </svg>
-        </div>
-
-        {/* Numbers 1-0 compact quick strip */}
-        <div className={styles.digitsRow} aria-label="Morse code numbers reference">
-          <span className={styles.digitsTitle}>Numbers:</span>
-          {MORSE_DIGITS.map((item) => (
-            <button
-              key={item.char}
-              type="button"
-              onClick={() => onSelectLetter(item.char)}
-              className={`${styles.digitChip} ${
-                activeChar === item.char ? styles.digitChipActive : ''
-              }`}
-            >
-              <strong>{item.char}</strong> <span>{formatMorseSymbols(item.code)}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Bottom Live Code Generator Diagram */}
-        <div
-          className={styles.generatorDiagram}
-          aria-label="Live Morse Code Generator Diagram"
-        >
-          <div className={styles.genHeader}>
-            <h3 className={styles.genTitle}>Live Code Generator Diagram</h3>
-            {!hideSecretPreview && clickableTokens.length > 0 ? (
-              <div className={styles.genLetterTabs}>
-                {clickableTokens.slice(0, 12).map((tok) => (
-                  <button
-                    key={`${tok.index}-${tok.char}`}
-                    type="button"
-                    onClick={() => onSelectLetter(tok.char)}
-                    className={`${styles.genTab} ${
-                      activeChar === tok.char ? styles.genTabActive : ''
-                    }`}
-                  >
-                    {tok.char}
-                  </button>
-                ))}
-              </div>
-            ) : null}
-          </div>
-
-          {hideSecretPreview && mode === 'decode' ? (
-            <p className={styles.genHint}>
-              Secret Mode: Trace each incoming • and — from ★ above to uncover the hidden
-              letter, then type your answer above to reveal the generator path!
-            </p>
-          ) : traceSteps.length === 0 || !activeChar ? (
-            <p className={styles.genHint}>
-              Type any letter or tap a node on the tree to watch how Morse builds its code
-              step-by-step from ★!
-            </p>
-          ) : (
-            <div className={styles.flowTrack} aria-live="polite">
-              <div className={styles.flowStep}>
-                <span className={styles.flowBubbleStart}>★</span>
-                <span className={styles.flowCaption}>Start</span>
-              </div>
-
-              {traceSteps.map((step, idx) => (
-                <div key={`${step.partialCode}-${idx}`} className={styles.flowSegment}>
-                  <span className={styles.flowArrow} aria-hidden="true">
-                    →
-                  </span>
-                  <div className={styles.flowStep}>
-                    <span
-                      className={`${styles.flowBubble} ${
-                        step.signal === '-' ? styles.flowDash : styles.flowDot
-                      }`}
-                    >
-                      {step.signal === '-' ? '—' : '•'} {step.nodeChar}
-                    </span>
-                    <span className={styles.flowCaption}>
-                      {step.signalLabel} ({step.nodeChar})
-                    </span>
-                  </div>
-                </div>
-              ))}
-
-              <span className={styles.flowArrow} aria-hidden="true">
-                =
-              </span>
-              <div className={styles.flowResult}>
-                <span className={styles.flowResultChar}>{activeChar}</span>
-                <span className={styles.flowResultCode}>
-                  {formatMorseSymbols(
-                    traceSteps[traceSteps.length - 1]?.partialCode ?? '',
-                  )}
-                </span>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>

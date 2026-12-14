@@ -1,33 +1,53 @@
 import { expect, test } from '@playwright/test';
 
-test('kid can explore Morse code, watch the live tree & feed, and solve a challenge', async ({
+test('kid can send SOS without opening help, solve modes, and use 360/768/1366 widths', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto('/');
 
-  await expect(page.getByRole('link', { name: /learn morse code/i })).toBeVisible();
   await page.getByRole('link', { name: /learn morse code/i }).click();
-
   await expect(page.getByRole('heading', { name: 'Learn Morse Code' })).toBeVisible();
+  await expect(page.getByText('Your message')).toBeVisible();
+
+  // New user taps Clear then builds SOS via Dot/Dash/Space and plays without opening Help
+  await page.getByRole('button', { name: /^clear$/i }).click();
+  for (const s of ['dot', 'dot', 'dot']) {
+    await page.getByRole('button', { name: new RegExp(s, 'i') }).click();
+  }
+  await page.getByRole('button', { name: /^space$/i }).click();
+  for (const s of ['dash', 'dash', 'dash']) {
+    await page.getByRole('button', { name: new RegExp(s, 'i') }).click();
+  }
+  await page.getByRole('button', { name: /^space$/i }).click();
+  for (const s of ['dot', 'dot', 'dot']) {
+    await page.getByRole('button', { name: new RegExp(s, 'i') }).click();
+  }
+
+  await page.getByRole('button', { name: /play/i }).click();
+
+  // Help (?) opens guide & fun facts cleanly
+  await page.getByRole('button', { name: /help and fun facts/i }).click();
   await expect(page.getByText('Fun Fact 1/6')).toBeVisible();
+  await page.getByRole('button', { name: /close help/i }).click();
 
-  // Test typing HI and observing Receive Morse live generator diagram
-  await page.getByLabel('Text to Morse input').fill('HI');
-  await expect(page.getByLabel('Morse signal input')).toHaveValue('.... ..');
+  // Check More expands History and Numbers
+  await page.getByRole('button', { name: /more/i }).click();
+  await expect(page.getByLabel('History')).toBeVisible();
 
-  // Tap chart letter A and check generator steps
-  await page.getByRole('button', { name: 'Letter A, Morse .-' }).click();
-  await expect(page.getByText('Dot (E)')).toBeVisible();
-  await expect(page.getByText('Dash (A)')).toBeVisible();
+  // Check Make & Decode modes work
+  await page.getByRole('button', { name: /2\. make/i }).click();
+  await expect(page.getByText(/make morse for:/i)).toBeVisible();
 
-  // Switch to Decode Signal mode and verify incoming feed & solve
-  await page.getByRole('button', { name: /3\. decode signal/i }).click();
-  await expect(page.getByText('INCOMING').first()).toBeVisible();
+  await page.getByRole('button', { name: /3\. decode/i }).click();
+  await expect(page.getByLabel('Decoded Morse guess')).toBeVisible();
 
-  // Ensure mobile viewport has zero horizontal page overflow
-  await page.setViewportSize({ width: 375, height: 812 });
-  const hasOverflow = await page.evaluate(
-    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
-  );
-  expect(hasOverflow).toBe(false);
+  // Responsive overflow check at 1366px, 768px, 360px
+  for (const width of [1366, 768, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(false);
+  }
 });

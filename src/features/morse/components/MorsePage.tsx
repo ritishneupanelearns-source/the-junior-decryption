@@ -1,11 +1,4 @@
-import { Link } from 'react-router-dom';
-import {
-  APP_COPY,
-  ExplainerPanel,
-  ModeSelectorBar,
-  useRotatingFact,
-  type MascotMood,
-} from '../../../shared';
+import { LessonLayout, useRotatingFact, type MascotMood } from '../../../shared';
 import { useMorseController } from '../hooks/useMorseController';
 import {
   MORSE_COPY,
@@ -14,16 +7,14 @@ import {
   MORSE_MODE_OPTIONS,
 } from '../logic/morseCopy';
 import { MorseChartDiagram } from './MorseChartDiagram';
-import { MorseControls } from './MorseControls';
+import { MorseControls, MorseMoreTools } from './MorseControls';
 import { MorseMonitor } from './MorseMonitor';
-import styles from './MorsePage.module.css';
 
 export function MorsePage() {
   const {
     state,
     displayTokens,
     activeTraceChar,
-    activeTraceSteps,
     highlightedNodeIds,
     isMastered,
     textDraft,
@@ -34,7 +25,6 @@ export function MorsePage() {
     handleSignalInputChange,
     handleTapKeyer,
     handleTapSpace,
-    handleTapWordSlash,
     handleBackspaceMorse,
     handleClickChartLetter,
     handlePlaySignal,
@@ -53,9 +43,9 @@ export function MorsePage() {
   } = useMorseController();
 
   const rotatingFact = useRotatingFact(MORSE_FUN_FACTS);
-  const modeInstructions = MORSE_MODE_INSTRUCTIONS[state.mode];
+  const modeInfo = MORSE_MODE_INSTRUCTIONS[state.mode];
 
-  function getMascotMood(): MascotMood {
+  function getHelpMood(): MascotMood {
     switch (state.lastAttemptStatus) {
       case 'correct':
         return 'celebrate';
@@ -67,105 +57,16 @@ export function MorsePage() {
     }
   }
 
-  function getExplainerHeadline(): string {
-    if (isMastered) {
-      return MORSE_COPY.masteryTitle;
-    }
-    switch (state.mode) {
-      case 'explore':
-        return 'Explore Dots, Dashes & Real Beeps!';
-      case 'encode':
-        return `Transmit "${state.targetWord ?? ''}" in Morse Code`;
-      case 'decode':
-        return 'Decode the Incoming Telegraph Line!';
-    }
-  }
-
-  function getExplainerSubtext(): string {
-    if (isMastered) {
-      return MORSE_COPY.masteryMessage;
-    }
-    if (state.feedbackMessage) {
-      return state.feedbackMessage;
-    }
-    switch (state.mode) {
-      case 'explore':
-        return 'Type a message or tap Dot/Dash below, hear real beeps, and watch the live Receive Morse tree trace every letter.';
-      case 'encode':
-        return 'Walk down the Receive Morse chart from ★ to turn each target letter into dots (•) and dashes (—).';
-      case 'decode':
-        return 'Listen to the signal or read the dots & dashes on the monitor, then follow the chart from ★ to crack the word!';
-    }
-  }
-
   return (
-    <main className={styles.page}>
-      <header className={styles.topBar}>
-        <div className={styles.brandGroup}>
-          <Link to="/" className={styles.backLink}>
-            ← {APP_COPY.backHomeLabel}
-          </Link>
-          <div>
-            <h1 className={styles.title}>{MORSE_COPY.pageTitle}</h1>
-            <p className={styles.subtitle}>{MORSE_COPY.pageSubtitle}</p>
-          </div>
-        </div>
-      </header>
-
-      <ExplainerPanel
-        title={getExplainerHeadline()}
-        subtitle={getExplainerSubtext()}
-        mood={getMascotMood()}
-        howTitle={modeInstructions.heading}
-        howSteps={modeInstructions.steps}
-        funFact={rotatingFact.fact}
-        factNumber={rotatingFact.factNumber}
-        totalFacts={rotatingFact.totalFacts}
-        onNextFact={rotatingFact.nextFact}
-      />
-
-      <div className={styles.workspace}>
-        <div className={styles.leftColumn}>
-          <ModeSelectorBar
-            ariaLabel="Morse code learning modes"
-            options={MORSE_MODE_OPTIONS}
-            activeMode={state.mode}
-            onSelect={handleSelectMode}
-          />
-
-          <MorseControls
-            mode={state.mode}
-            tier={state.tier}
-            targetWord={state.targetWord}
-            solvedCount={state.solvedCount}
-            streak={state.streak}
-            textDraft={textDraft}
-            morseDraft={state.morseInput}
-            decodeGuessDraft={decodeGuessDraft}
-            skippedNote={skippedNote}
-            attemptStatus={state.lastAttemptStatus}
-            feedbackMessage={state.feedbackMessage}
-            errorMessage={state.errorMessage}
-            muted={state.muted}
-            onTextChange={handleExploreTextChange}
-            onSignalChange={handleSignalInputChange}
-            onDecodeGuessChange={handleDecodeGuessChange}
-            onTapKeyer={handleTapKeyer}
-            onTapSpace={handleTapSpace}
-            onTapSlash={handleTapWordSlash}
-            onBackspaceMorse={handleBackspaceMorse}
-            onSendPreset={handleSendPreset}
-            onClearExplore={handleClearExplore}
-            onSelectTier={handleSelectTier}
-            onSubmitChallenge={handleSubmitChallenge}
-            onRequestHint={requestHint}
-            onNextChallenge={handleNextChallenge}
-            onPlaySignal={() => handlePlaySignal()}
-            onClearError={clearError}
-          />
-        </div>
-
-        <div className={styles.rightColumn}>
+    <LessonLayout
+      title={MORSE_COPY.pageTitle}
+      modeAriaLabel="Morse code learning modes"
+      modeOptions={MORSE_MODE_OPTIONS}
+      activeMode={state.mode}
+      onSelectMode={handleSelectMode}
+      instructionLine={modeInfo.oneLiner}
+      mainActivity={
+        <>
           <MorseMonitor
             mode={state.mode}
             tokens={displayTokens}
@@ -173,32 +74,75 @@ export function MorsePage() {
             activeCharIndex={state.activeCharIndex}
             activeSignalIndex={state.activeSignalIndex}
             activeFlashOn={state.activeFlashOn}
-            wpm={state.wpm}
-            muted={state.muted}
-            feedLines={state.feedLines}
             attemptStatus={state.lastAttemptStatus}
             isMastered={isMastered}
-            onPlay={() => handlePlaySignal()}
-            onStop={stopPlayback}
-            onToggleMute={toggleMuted}
-            onSetWpm={setWpm}
-            onClearFeed={clearFeed}
             onSelectTokenChar={handleClickChartLetter}
           />
 
-          <MorseChartDiagram
+          <MorseControls
             mode={state.mode}
-            tokens={displayTokens}
-            activeChar={activeTraceChar}
-            highlightedNodeIds={highlightedNodeIds}
-            traceSteps={activeTraceSteps}
-            hideSecretPreview={
-              state.mode === 'decode' && state.lastAttemptStatus !== 'correct'
-            }
-            onSelectLetter={handleClickChartLetter}
+            targetWord={state.targetWord}
+            morseDraft={state.morseInput}
+            decodeGuessDraft={decodeGuessDraft}
+            isPlaying={state.isPlaying}
+            muted={state.muted}
+            attemptStatus={state.lastAttemptStatus}
+            feedbackMessage={state.feedbackMessage}
+            errorMessage={state.errorMessage}
+            onDecodeGuessChange={handleDecodeGuessChange}
+            onTapKeyer={handleTapKeyer}
+            onTapSpace={handleTapSpace}
+            onBackspaceMorse={handleBackspaceMorse}
+            onClearExplore={handleClearExplore}
+            onPlaySignal={() => handlePlaySignal()}
+            onStopSignal={stopPlayback}
+            onSubmitChallenge={handleSubmitChallenge}
+            onRequestHint={requestHint}
+            onNextChallenge={handleNextChallenge}
+            onClearError={clearError}
           />
-        </div>
-      </div>
-    </main>
+        </>
+      }
+      controls={
+        <MorseChartDiagram
+          activeChar={activeTraceChar}
+          highlightedNodeIds={highlightedNodeIds}
+          onSelectLetter={handleClickChartLetter}
+        />
+      }
+      moreLabel="History, numbers, type words & speed"
+      moreContent={
+        <MorseMoreTools
+          mode={state.mode}
+          tier={state.tier}
+          solvedCount={state.solvedCount}
+          streak={state.streak}
+          wpm={state.wpm}
+          muted={state.muted}
+          textDraft={textDraft}
+          morseDraft={state.morseInput}
+          skippedNote={skippedNote}
+          feedLines={state.feedLines}
+          activeChar={activeTraceChar}
+          onTextChange={handleExploreTextChange}
+          onSignalChange={handleSignalInputChange}
+          onSendPreset={handleSendPreset}
+          onSelectNumber={handleClickChartLetter}
+          onSetWpm={setWpm}
+          onToggleMute={toggleMuted}
+          onSelectTier={handleSelectTier}
+          onClearFeed={clearFeed}
+        />
+      }
+      helpTitle={isMastered ? MORSE_COPY.masteryTitle : MORSE_COPY.whyTitle}
+      helpMessage={isMastered ? MORSE_COPY.masteryMessage : MORSE_COPY.whyMessage}
+      helpMood={getHelpMood()}
+      howTitle={modeInfo.heading}
+      howSteps={modeInfo.steps}
+      funFact={rotatingFact.fact}
+      factNumber={rotatingFact.factNumber}
+      totalFacts={rotatingFact.totalFacts}
+      onNextFact={rotatingFact.nextFact}
+    />
   );
 }

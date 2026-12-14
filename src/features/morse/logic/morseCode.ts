@@ -359,8 +359,8 @@ export const MORSE_TREE_NODES: readonly MorseTreeNode[] = [
     orientation: 'horizontal',
     x: 632,
     y: 196,
-    labelX: 608,
-    labelY: 184,
+    labelX: 632,
+    labelY: 175,
     parentId: 'A',
   },
   {

@@ -202,6 +202,7 @@ export function useBinaryController() {
     [dispatch],
   );
 
+  // Keyboard shortcuts: keys 1..8 match place values from right (1 = 1s, 8 = 128s)
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       const target = event.target;
@@ -212,7 +213,8 @@ export function useBinaryController() {
         return;
       }
       if (event.key >= '1' && event.key <= '8') {
-        handleToggleBit(Number(event.key) - 1);
+        const rightToLeftIndex = 8 - Number(event.key);
+        handleToggleBit(rightToLeftIndex);
       } else if (event.key.toLowerCase() === 'r') {
         handleResetBits();
       }

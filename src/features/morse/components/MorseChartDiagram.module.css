@@ -1,39 +1,35 @@
 .card {
-  padding: 0.65rem 0.85rem;
+  padding: 0.75rem 1rem;
   background: var(--surface-card);
   border: 2px solid var(--purple-200);
   display: grid;
-  gap: 0.4rem;
+  gap: 0.55rem;
+  min-width: 0;
 }
 
 .headerRow {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
-.title {
-  margin: 0 0 0.1rem;
-  font-size: 1.05rem;
+.chartInstruction {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--purple-900);
 }
 
-.subtitle {
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.35;
-  color: var(--text-secondary);
-}
-
 .legend {
-  flex-shrink: 0;
   display: flex;
-  gap: 0.55rem;
-  padding: 0.3rem 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 12px;
   background: var(--purple-100);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 800;
   color: var(--purple-900);
 }
@@ -49,7 +45,7 @@
   width: 24px;
   height: 11px;
   border-radius: 999px;
-  background: #f97316;
+  background: var(--purple-300);
   border: 2px solid var(--purple-900);
 }
 
@@ -58,7 +54,7 @@
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: #f97316;
+  background: var(--purple-300);
   border: 2px solid var(--purple-900);
 }
 
@@ -68,23 +64,16 @@
   border-radius: 16px;
   background: var(--surface-soft);
   border: 2px solid var(--purple-200);
-  padding: 0.35rem 0.5rem;
+  padding: 0.4rem;
 }
 
 .treeSvg {
   width: 100%;
-  min-width: 540px;
-  max-height: 185px;
+  min-width: 650px;
+  max-height: 315px;
   height: auto;
   display: block;
   margin: 0 auto;
-}
-
-.branchDirLabel {
-  fill: var(--purple-700);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
 }
 
 .edge {
@@ -94,9 +83,17 @@
 }
 
 .edgeActive {
-  stroke: var(--purple-600);
-  stroke-width: 5.5;
+  stroke: var(--bit-on-border);
+  stroke-width: 6;
   stroke-linecap: round;
+}
+
+.junction {
+  fill: var(--purple-700);
+}
+
+.junctionActive {
+  fill: var(--bit-on-border);
 }
 
 .startStar {
@@ -107,7 +104,7 @@
 
 .startLabel {
   fill: var(--purple-900);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 900;
 }
 
@@ -126,26 +123,27 @@
 }
 
 .nodeShape {
-  fill: #fb923c;
+  fill: var(--purple-200);
   stroke: var(--purple-900);
-  stroke-width: 3;
+  stroke-width: 2.8;
   transition:
     fill 140ms ease,
     stroke 140ms ease;
 }
 
 .nodeGroup:hover .nodeShape {
-  fill: #c084fc;
+  fill: var(--purple-300);
 }
 
-.nodeLit {
-  fill: var(--purple-500);
-  stroke: #fde047;
-  stroke-width: 4;
+/* Single clear active path highlight */
+.nodePathActive {
+  fill: #86efac;
+  stroke: var(--bit-on-border);
+  stroke-width: 3.5;
 }
 
 .nodeSelected {
-  fill: #22c55e;
+  fill: var(--bit-on-light);
   stroke: var(--purple-900);
   stroke-width: 4;
 }
@@ -157,168 +155,6 @@
   pointer-events: none;
 }
 
-.nodeLabelLit {
-  fill: var(--purple-700);
-}
-
-.digitsRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.28rem;
-}
-
-.digitsTitle {
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--purple-900);
-}
-
-.digitChip {
-  padding: 0.14rem 0.36rem;
-  border-radius: 7px;
-  border: 1.5px solid var(--purple-200);
-  background: var(--surface-soft);
-  color: var(--purple-900);
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  cursor: pointer;
-}
-
-.digitChipActive {
-  background: var(--purple-600);
-  border-color: var(--purple-700);
-  color: #ffffff;
-}
-
-.generatorDiagram {
-  padding: 0.5rem 0.75rem;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #f8f4ff 0%, #ede4ff 100%);
-  border: 2px solid var(--purple-300);
-  display: grid;
-  gap: 0.38rem;
-}
-
-.genHeader {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.genTitle {
-  margin: 0;
-  font-size: 1rem;
-  color: var(--purple-900);
-}
-
-.genLetterTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.genTab {
-  min-width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  border: 1.5px solid var(--purple-300);
-  background: #ffffff;
-  color: var(--purple-900);
-  font-family: var(--font-mono);
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.genTabActive {
-  background: var(--purple-600);
-  border-color: var(--purple-700);
-  color: #ffffff;
-}
-
-.genHint {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-.flowTrack {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.flowSegment {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.flowArrow {
-  font-size: 1.2rem;
-  font-weight: 900;
-  color: var(--purple-600);
-}
-
-.flowStep {
-  display: grid;
-  justify-items: center;
-  gap: 0.22rem;
-}
-
-.flowBubbleStart,
-.flowBubble {
-  padding: 0.4rem 0.75rem;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-weight: 900;
-  font-size: 0.92rem;
-  border: 2px solid var(--purple-900);
-}
-
-.flowBubbleStart {
-  background: #fde047;
-  color: var(--purple-900);
-}
-
-.flowDot {
-  background: #ffffff;
-  color: var(--purple-900);
-}
-
-.flowDash {
-  background: var(--purple-600);
-  color: #ffffff;
-}
-
-.flowCaption {
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: var(--text-secondary);
-}
-
-.flowResult {
-  padding: 0.45rem 0.85rem;
-  border-radius: 14px;
-  background: var(--bit-on-bg);
-  border: 2px solid var(--bit-on-border);
-  color: var(--bit-on-text);
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
-.flowResultChar {
-  font-family: var(--font-mono);
-  font-size: 1.2rem;
-  font-weight: 900;
-}
-
-.flowResultCode {
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
-  font-weight: 800;
+.nodeLabelActive {
+  fill: var(--bit-on-text);
 }
