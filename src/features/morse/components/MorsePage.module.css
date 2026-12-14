@@ -1,9 +1,9 @@
 .page {
-  max-width: 1220px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 1.4rem 1.25rem 3rem;
+  padding: 0.7rem 1rem 1.4rem;
   display: grid;
-  gap: 1.2rem;
+  gap: 0.65rem;
 }
 
 .topBar {
@@ -11,25 +11,27 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem;
 }
 
 .brandGroup {
-  display: grid;
-  gap: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .backLink {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 0.35rem 0.75rem;
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
   background: var(--purple-100);
   color: var(--purple-800);
   text-decoration: none;
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
 }
 
 .backLink:hover {
@@ -38,40 +40,40 @@
 
 .title {
   margin: 0;
-  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
   color: var(--purple-900);
+  display: inline;
+  margin-right: 0.65rem;
 }
 
 .subtitle {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.98rem;
+  font-size: 0.92rem;
+  display: inline;
 }
 
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
-  gap: 1.2rem;
+  grid-template-columns: minmax(340px, 0.92fr) minmax(0, 1.42fr);
+  gap: 0.85rem;
   align-items: start;
 }
 
 .leftColumn,
 .rightColumn {
   display: grid;
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
-.rightColumn {
-  position: sticky;
-  top: 1.25rem;
-}
-
-@media (max-width: 960px) {
+@media (max-width: 1060px) {
   .workspace {
     grid-template-columns: 1fr;
   }
 
-  .rightColumn {
-    position: static;
+  .title,
+  .subtitle {
+    display: block;
+    margin-right: 0;
   }
 }

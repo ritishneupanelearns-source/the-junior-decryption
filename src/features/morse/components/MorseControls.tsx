@@ -113,17 +113,17 @@ export function MorseControls({
 
       <div className={styles.keyerUtilityRow}>
         <SuperellipseButton variant="ghost" disabled={keyerLocked} onClick={onTapSpace}>
-          Next Letter (Space)
+          Space
         </SuperellipseButton>
         <SuperellipseButton variant="ghost" disabled={keyerLocked} onClick={onTapSlash}>
-          Word Gap ( / )
+          Word ( / )
         </SuperellipseButton>
         <SuperellipseButton
           variant="secondary"
           disabled={keyerLocked || !morseDraft}
           onClick={onBackspaceMorse}
         >
-          ⌫ Backspace
+          ⌫ Undo
         </SuperellipseButton>
       </div>
 
@@ -172,7 +172,7 @@ export function MorseControls({
 
             <div className={styles.presetBar}>
               <SuperellipseButton variant="ghost" onClick={() => onSendPreset('SOS')}>
-                Try SOS (Cry for Help)
+                Try SOS
               </SuperellipseButton>
               <SuperellipseButton variant="ghost" onClick={() => onSendPreset('HI')}>
                 Try HI

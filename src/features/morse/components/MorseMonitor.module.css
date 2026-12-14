@@ -6,7 +6,7 @@
 
 .monitorBezel {
   width: 100%;
-  padding: 1.15rem 1.2rem 1.25rem;
+  padding: 0.75rem 0.9rem 0.85rem;
   background: linear-gradient(160deg, var(--surface-monitor-bezel), var(--purple-900));
   border: 2px solid var(--purple-700);
   color: #ffffff;
@@ -16,7 +16,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.45rem;
 }
 
 .brandBadge {
@@ -59,12 +59,29 @@
 }
 
 .screen {
-  padding: 0.95rem;
-  border-radius: 18px;
+  padding: 0.75rem;
+  border-radius: 16px;
   background: radial-gradient(circle at top right, #2e1b5b, var(--surface-monitor) 72%);
   border: 2px solid rgba(196, 166, 250, 0.3);
+}
+
+.screenGrid {
   display: grid;
-  gap: 0.8rem;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.signalCol {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+@media (max-width: 720px) {
+  .screenGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .screenHeader {
@@ -102,11 +119,11 @@
 .tokenStrip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  padding: 0.65rem;
-  border-radius: 14px;
+  gap: 0.35rem;
+  padding: 0.45rem;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
-  max-height: 185px;
+  max-height: 112px;
   overflow-y: auto;
 }
 
@@ -178,16 +195,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.38rem;
 }
 
 .muteBtn {
-  padding: 0.48rem 0.8rem;
-  border-radius: 12px;
+  padding: 0.38rem 0.62rem;
+  border-radius: 10px;
   border: 1.5px solid rgba(196, 166, 250, 0.35);
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 800;
   cursor: pointer;
 }
@@ -259,9 +276,10 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.32rem;
-  max-height: 150px;
+  gap: 0.28rem;
+  max-height: 125px;
   overflow-y: auto;
+  align-content: start;
 }
 
 .feedRow {

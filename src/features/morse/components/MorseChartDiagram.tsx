@@ -59,19 +59,19 @@ export function MorseChartDiagram({
         {/* Receive Morse Branching Tree modeled after documentation chart */}
         <div className={styles.treeScroll}>
           <svg
-            viewBox="0 -14 920 518"
+            viewBox="0 -14 920 352"
             className={styles.treeSvg}
             role="group"
             aria-label="Interactive Receive Morse branching tree"
           >
-            <text x="200" y="6" className={styles.branchDirLabel} textAnchor="middle">
+            <text x="200" y="0" className={styles.branchDirLabel} textAnchor="middle">
               ← DASHES (—) START LEFT
             </text>
-            <text x="690" y="6" className={styles.branchDirLabel} textAnchor="middle">
+            <text x="690" y="0" className={styles.branchDirLabel} textAnchor="middle">
               DOTS (•) START RIGHT →
             </text>
 
-            {/* Connecting branches drawn first under nodes */}
+            {/* Connecting orthogonal branches drawn first under nodes */}
             {MORSE_TREE_NODES.map((node) => {
               if (!node.parentId) {
                 return null;
@@ -82,13 +82,15 @@ export function MorseChartDiagram({
               }
               const edgeLit =
                 highlightedSet.has(node.id) && highlightedSet.has(parent.id);
+              const pathD =
+                parent.x === node.x || parent.y === node.y
+                  ? `M ${parent.x} ${parent.y} L ${node.x} ${node.y}`
+                  : `M ${parent.x} ${parent.y} L ${parent.x} ${node.y} L ${node.x} ${node.y}`;
               return (
-                <line
+                <path
                   key={`edge-${parent.id}-${node.id}`}
-                  x1={parent.x}
-                  y1={parent.y}
-                  x2={node.x}
-                  y2={node.y}
+                  d={pathD}
+                  fill="none"
                   className={edgeLit ? styles.edgeActive : styles.edge}
                 />
               );
@@ -103,7 +105,7 @@ export function MorseChartDiagram({
                 return (
                   <g key={node.id}>
                     <polygon
-                      points="420,40 428,57 447,59 433,72 436,91 420,82 404,91 407,72 393,59 412,57"
+                      points="425,20 432,35 449,37 436,48 439,65 425,57 411,65 414,48 401,37 418,35"
                       className={styles.startStar}
                     />
                     <text
@@ -136,22 +138,22 @@ export function MorseChartDiagram({
                   {node.kind === 'dash' ? (
                     node.orientation === 'vertical' ? (
                       <rect
-                        x={node.x - 12}
-                        y={node.y - 22}
-                        width={24}
-                        height={44}
-                        rx={12}
+                        x={node.x - 11}
+                        y={node.y - 17}
+                        width={22}
+                        height={34}
+                        rx={11}
                         className={`${styles.nodeShape} ${isLit ? styles.nodeLit : ''} ${
                           isSelected ? styles.nodeSelected : ''
                         }`}
                       />
                     ) : (
                       <rect
-                        x={node.x - 22}
-                        y={node.y - 12}
-                        width={44}
-                        height={24}
-                        rx={12}
+                        x={node.x - 20}
+                        y={node.y - 11}
+                        width={40}
+                        height={22}
+                        rx={11}
                         className={`${styles.nodeShape} ${isLit ? styles.nodeLit : ''} ${
                           isSelected ? styles.nodeSelected : ''
                         }`}
@@ -161,7 +163,7 @@ export function MorseChartDiagram({
                     <circle
                       cx={node.x}
                       cy={node.y}
-                      r={13}
+                      r={12}
                       className={`${styles.nodeShape} ${isLit ? styles.nodeLit : ''} ${
                         isSelected ? styles.nodeSelected : ''
                       }`}

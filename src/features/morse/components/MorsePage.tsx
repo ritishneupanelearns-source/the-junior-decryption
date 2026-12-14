@@ -185,20 +185,20 @@ export function MorsePage() {
             onClearFeed={clearFeed}
             onSelectTokenChar={handleClickChartLetter}
           />
+
+          <MorseChartDiagram
+            mode={state.mode}
+            tokens={displayTokens}
+            activeChar={activeTraceChar}
+            highlightedNodeIds={highlightedNodeIds}
+            traceSteps={activeTraceSteps}
+            hideSecretPreview={
+              state.mode === 'decode' && state.lastAttemptStatus !== 'correct'
+            }
+            onSelectLetter={handleClickChartLetter}
+          />
         </div>
       </div>
-
-      <MorseChartDiagram
-        mode={state.mode}
-        tokens={displayTokens}
-        activeChar={activeTraceChar}
-        highlightedNodeIds={highlightedNodeIds}
-        traceSteps={activeTraceSteps}
-        hideSecretPreview={
-          state.mode === 'decode' && state.lastAttemptStatus !== 'correct'
-        }
-        onSelectLetter={handleClickChartLetter}
-      />
     </main>
   );
 }

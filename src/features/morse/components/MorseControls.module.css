@@ -1,14 +1,14 @@
 .panel {
-  padding: 1.25rem;
+  padding: 0.95rem 1.05rem;
   background: var(--surface-card);
   border: 2px solid var(--purple-200);
   display: grid;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .sectionStack {
   display: grid;
-  gap: 0.95rem;
+  gap: 0.7rem;
 }
 
 .field {
@@ -98,8 +98,8 @@
 
 .dotBtn,
 .dashBtn {
-  min-height: 68px;
-  padding: 0.65rem 0.85rem;
+  min-height: 54px;
+  padding: 0.45rem 0.75rem;
   border: 2px solid var(--purple-400, #a78bfa);
   background: linear-gradient(180deg, #ffffff 0%, #ede4ff 100%);
   color: var(--purple-900);
