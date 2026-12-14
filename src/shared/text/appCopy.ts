@@ -1,16 +1,10 @@
 export const APP_COPY = {
   brandTitle: 'The Junior Decrypter',
-  brandTagline: 'Decode how computers, signals, and secret codes work!',
-  backHomeLabel: 'Back to All Topics',
-  homeMascotTitle: 'Hey explorer! Ready to crack the code?',
+  brandTagline: 'Interactive coding playground — pick a mission below!',
+  backHomeLabel: 'All Topics',
+  homeMascotTitle: 'Pick a mission and start experimenting!',
   homeMascotMessage:
-    'Every phone, spaceship, and video game runs on clever secrets like 0s and 1s. Pick a topic below to learn why it matters and try it yourself!',
-  homeInstructionsHeading: 'How to get started',
-  homeInstructions: [
-    'Read Byte’s quick tip to see why each skill matters in real life.',
-    'Click or tap a glowing purple topic tile (or use Tab + Enter).',
-    'Follow the step-by-step guide inside — you can experiment freely with no stress!',
-  ],
+    'Tap any playground below — no tests, no stress, just try things out.',
   emptyModulesTitle: 'No learning topics are unlocked yet',
   emptyModulesDescription:
     'Enable at least one module in the module registry to start learning.',

@@ -1,23 +1,23 @@
 import { Link } from 'react-router-dom';
 import {
   APP_COPY,
-  InstructionBanner,
-  MascotGuide,
+  ExplainerPanel,
+  ModeSelectorBar,
   SuperellipseButton,
+  useRotatingFact,
+  type MascotMood,
 } from '../../../shared';
 import { useBinaryController } from '../hooks/useBinaryController';
-import { BINARY_COPY, BINARY_MODE_INSTRUCTIONS } from '../logic/binaryCopy';
-import type { BinaryMode } from '../logic/binaryChallenges';
+import {
+  BINARY_COPY,
+  BINARY_FUN_FACTS,
+  BINARY_MODE_INSTRUCTIONS,
+  BINARY_MODE_OPTIONS,
+} from '../logic/binaryCopy';
 import { ChallengeControls } from './ChallengeControls';
 import { ComputerMonitor } from './ComputerMonitor';
 import { SwitchBoard } from './SwitchBoard';
 import styles from './BinaryPage.module.css';
-
-const MODE_OPTIONS: ReadonlyArray<{ id: BinaryMode; label: string; hint: string }> = [
-  { id: 'explore', label: '1. Explore Switches', hint: 'Free play' },
-  { id: 'build', label: '2. Build Number', hint: 'Flip switches' },
-  { id: 'decode', label: '3. Decode Binary', hint: 'Read & solve' },
-];
 
 export function BinaryPage() {
   const {
@@ -31,13 +31,15 @@ export function BinaryPage() {
     decimalDraft,
     binaryDraft,
     decodeGuessDraft,
-    setDecodeGuessDraft,
     secondsLeft,
     speedRoundFinished,
     handleToggleBit,
     handleResetBits,
     handleDecimalChange,
+    handleDecimalBlur,
     handleBinaryChange,
+    handleBinaryBlur,
+    handleDecodeGuessChange,
     handleDecodeSubmit,
     handleSelectMode,
     handleSelectTier,
@@ -48,33 +50,57 @@ export function BinaryPage() {
     clearError,
   } = useBinaryController();
 
-  const mascotMood =
-    state.lastAttemptStatus === 'correct'
-      ? 'celebrate'
-      : state.lastAttemptStatus === 'hint' || state.lastAttemptStatus === 'wrong-guess'
-        ? 'hint'
-        : state.showIntro
-          ? 'curious'
-          : 'happy';
-
-  const mascotTitle = state.showIntro
-    ? BINARY_COPY.whyTitle
-    : isMastered
-      ? BINARY_COPY.masteryTitle
-      : state.mode === 'explore'
-        ? 'Experiment with the 8 switches!'
-        : state.mode === 'build'
-          ? `Can you build ${state.targetNumber ?? 0}?`
-          : 'What number are the switches showing?';
-
-  const mascotMessage = state.showIntro
-    ? BINARY_COPY.whyMessage
-    : isMastered
-      ? BINARY_COPY.masteryMessage
-      : (state.feedbackMessage ??
-        'Flip the switches and watch how the numbers add up on the monitor!');
-
+  const rotatingFact = useRotatingFact(BINARY_FUN_FACTS);
   const modeInstructions = BINARY_MODE_INSTRUCTIONS[state.mode];
+
+  function getMascotMood(): MascotMood {
+    switch (state.lastAttemptStatus) {
+      case 'correct':
+        return 'celebrate';
+      case 'hint':
+      case 'wrong-guess':
+        return 'hint';
+      case 'idle':
+        return state.showIntro ? 'curious' : 'happy';
+    }
+  }
+
+  function getHeadline(): string {
+    if (state.showIntro) {
+      return BINARY_COPY.whyTitle;
+    }
+    if (isMastered) {
+      return BINARY_COPY.masteryTitle;
+    }
+    switch (state.mode) {
+      case 'explore':
+        return 'Experiment with the 8 switches!';
+      case 'build':
+        return `Can you build ${state.targetNumber ?? 0}?`;
+      case 'decode':
+        return state.decodeDirection === 'decimal-to-binary'
+          ? `Turn decimal ${state.targetNumber ?? 0} into 0s & 1s!`
+          : 'What number are the switches showing?';
+    }
+  }
+
+  function getSubtext(): string {
+    if (state.showIntro) {
+      return BINARY_COPY.whyMessage;
+    }
+    if (isMastered) {
+      return BINARY_COPY.masteryMessage;
+    }
+    return (
+      state.feedbackMessage ??
+      'Flip the switches and watch how the numbers add up on the monitor!'
+    );
+  }
+
+  const hideMonitorInDecode =
+    state.mode === 'decode' &&
+    state.decodeDirection === 'decimal-to-binary' &&
+    state.lastAttemptStatus !== 'correct';
 
   return (
     <main className={styles.page}>
@@ -88,32 +114,18 @@ export function BinaryPage() {
             <p className={styles.subtitle}>{BINARY_COPY.pageSubtitle}</p>
           </div>
         </div>
-
-        <nav className={styles.modeTabs} aria-label="Binary learning modes">
-          {MODE_OPTIONS.map((option) => {
-            const active = state.mode === option.id;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => handleSelectMode(option.id)}
-                className={`squircle-btn ${styles.modeTab} ${
-                  active ? styles.modeTabActive : ''
-                }`}
-              >
-                <span>{option.label}</span>
-                <span className={styles.modeHint}>{option.hint}</span>
-              </button>
-            );
-          })}
-        </nav>
       </header>
 
-      <MascotGuide
-        title={mascotTitle}
-        message={mascotMessage}
-        mood={mascotMood}
+      <ExplainerPanel
+        title={getHeadline()}
+        subtitle={getSubtext()}
+        mood={getMascotMood()}
+        howTitle={modeInstructions.heading}
+        howSteps={modeInstructions.steps}
+        funFact={rotatingFact.fact}
+        factNumber={rotatingFact.factNumber}
+        totalFacts={rotatingFact.totalFacts}
+        onNextFact={rotatingFact.nextFact}
         actions={
           state.showIntro ? (
             <SuperellipseButton variant="primary" onClick={() => setIntroVisible(false)}>
@@ -130,16 +142,24 @@ export function BinaryPage() {
       <div className={styles.workspace}>
         <div className={styles.leftColumn}>
           <SwitchBoard
-            bits={displayedBits}
+            bits={hideMonitorInDecode ? [0, 0, 0, 0, 0, 0, 0, 0] : displayedBits}
             mode={state.mode}
             tier={state.tier}
             locked={speedRoundFinished || state.lastAttemptStatus === 'correct'}
             onToggleBit={handleToggleBit}
           />
 
+          <ModeSelectorBar
+            ariaLabel="Binary learning modes"
+            options={BINARY_MODE_OPTIONS}
+            activeMode={state.mode}
+            onSelect={handleSelectMode}
+          />
+
           <ChallengeControls
             mode={state.mode}
             tier={state.tier}
+            decodeDirection={state.decodeDirection}
             targetNumber={state.targetNumber}
             currentDecimal={displayedDecimal}
             solvedCount={state.solvedCount}
@@ -154,8 +174,10 @@ export function BinaryPage() {
             secondsLeft={secondsLeft}
             speedRoundFinished={speedRoundFinished}
             onDecimalChange={handleDecimalChange}
+            onDecimalBlur={handleDecimalBlur}
             onBinaryChange={handleBinaryChange}
-            onDecodeGuessChange={setDecodeGuessDraft}
+            onBinaryBlur={handleBinaryBlur}
+            onDecodeGuessChange={handleDecodeGuessChange}
             onDecodeSubmit={handleDecodeSubmit}
             onResetBits={handleResetBits}
             onRequestHint={requestHint}
@@ -168,19 +190,15 @@ export function BinaryPage() {
 
         <div className={styles.rightColumn}>
           <ComputerMonitor
-            bits={displayedBits}
-            binaryString={displayedBinaryString}
+            bits={hideMonitorInDecode ? [0, 0, 0, 0, 0, 0, 0, 0] : displayedBits}
+            binaryString={hideMonitorInDecode ? '????????' : displayedBinaryString}
             decimalValue={displayedDecimal}
+            decodeDirection={state.decodeDirection}
             equationText={additionEquation}
             funFact={monitorFact}
             mode={state.mode}
             attemptStatus={state.lastAttemptStatus}
             isMastered={isMastered}
-          />
-
-          <InstructionBanner
-            heading={modeInstructions.heading}
-            steps={modeInstructions.steps}
           />
         </div>
       </div>

@@ -5,6 +5,7 @@ import {
   MASTERY_GOAL,
   type BinaryMode,
   type ChallengeTier,
+  type DecodeDirection,
 } from '../logic/binaryChallenges';
 import type { AttemptStatus } from '../slice/binarySlice';
 import styles from './ChallengeControls.module.css';
@@ -12,6 +13,7 @@ import styles from './ChallengeControls.module.css';
 interface ChallengeControlsProps {
   mode: BinaryMode;
   tier: ChallengeTier;
+  decodeDirection: DecodeDirection;
   targetNumber: number | null;
   currentDecimal: number;
   solvedCount: number;
@@ -26,7 +28,9 @@ interface ChallengeControlsProps {
   secondsLeft: number;
   speedRoundFinished: boolean;
   onDecimalChange: (value: string) => void;
+  onDecimalBlur: () => void;
   onBinaryChange: (value: string) => void;
+  onBinaryBlur: () => void;
   onDecodeGuessChange: (value: string) => void;
   onDecodeSubmit: () => void;
   onResetBits: () => void;
@@ -40,6 +44,7 @@ interface ChallengeControlsProps {
 export function ChallengeControls({
   mode,
   tier,
+  decodeDirection,
   targetNumber,
   currentDecimal,
   solvedCount,
@@ -54,7 +59,9 @@ export function ChallengeControls({
   secondsLeft,
   speedRoundFinished,
   onDecimalChange,
+  onDecimalBlur,
   onBinaryChange,
+  onBinaryBlur,
   onDecodeGuessChange,
   onDecodeSubmit,
   onResetBits,
@@ -67,6 +74,120 @@ export function ChallengeControls({
   function handleDecodeFormSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onDecodeSubmit();
+  }
+
+  function renderChallengeBody() {
+    if (speedRoundFinished) {
+      return (
+        <StateFeedback
+          kind="empty"
+          title="Time’s Up on Speed Round!"
+          description={`You solved ${solvedCount} puzzles total! Turn Speed Mode off or restart for another 60s sprint.`}
+          actionLabel="Play Another 60s Sprint"
+          onAction={() => onToggleSpeedTimer(true)}
+        />
+      );
+    }
+
+    switch (mode) {
+      case 'build':
+        return (
+          <div className={styles.missionBox}>
+            <div>
+              <span className={styles.missionEyebrow}>MISSION: MAKE THIS NUMBER</span>
+              <div className={styles.targetRow}>
+                <span className={styles.targetNumber}>{targetNumber}</span>
+                <span className={styles.currentStatus}>
+                  Your switches currently equal: <strong>{currentDecimal}</strong>
+                </span>
+              </div>
+            </div>
+
+            <div className={styles.challengeActions}>
+              <SuperellipseButton
+                variant="secondary"
+                disabled={attemptStatus === 'correct'}
+                onClick={onRequestHint}
+              >
+                Need a Hint?
+              </SuperellipseButton>
+              <SuperellipseButton
+                variant="ghost"
+                disabled={attemptStatus === 'correct'}
+                onClick={onResetBits}
+              >
+                Reset Switches
+              </SuperellipseButton>
+              {attemptStatus === 'correct' ? (
+                <SuperellipseButton variant="success" onClick={onNextChallenge}>
+                  Next Puzzle →
+                </SuperellipseButton>
+              ) : (
+                <SuperellipseButton variant="ghost" onClick={onNextChallenge}>
+                  Skip Number
+                </SuperellipseButton>
+              )}
+            </div>
+          </div>
+        );
+
+      case 'decode': {
+        const isDecimalToBinary = decodeDirection === 'decimal-to-binary';
+        return (
+          <form className={styles.missionBox} onSubmit={handleDecodeFormSubmit}>
+            <div className={styles.decodePrompt}>
+              <span className={styles.missionEyebrow}>
+                {isDecimalToBinary
+                  ? `MISSION: CONVERT DECIMAL ${targetNumber ?? 0} TO BINARY`
+                  : 'MISSION: READ THE SWITCHES & TYPE THE NUMBER'}
+              </span>
+              <div className={styles.decodeInputRow}>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={decodeGuessDraft}
+                  onChange={(e) => onDecodeGuessChange(e.target.value)}
+                  placeholder={
+                    isDecimalToBinary
+                      ? 'Type 0s and 1s (e.g. 00101010)'
+                      : 'Type decimal (0–255)'
+                  }
+                  className={styles.input}
+                  aria-label="Decoded decimal answer"
+                  disabled={attemptStatus === 'correct'}
+                  maxLength={isDecimalToBinary ? 12 : 6}
+                />
+                {attemptStatus === 'correct' ? (
+                  <SuperellipseButton variant="success" onClick={onNextChallenge}>
+                    Next Puzzle →
+                  </SuperellipseButton>
+                ) : (
+                  <SuperellipseButton type="submit" variant="primary">
+                    Check Answer
+                  </SuperellipseButton>
+                )}
+              </div>
+            </div>
+
+            <div className={styles.challengeActions}>
+              <SuperellipseButton
+                variant="secondary"
+                disabled={attemptStatus === 'correct'}
+                onClick={onRequestHint}
+              >
+                Need a Hint?
+              </SuperellipseButton>
+              <SuperellipseButton variant="ghost" onClick={onNextChallenge}>
+                Skip Puzzle
+              </SuperellipseButton>
+            </div>
+          </form>
+        );
+      }
+
+      case 'explore':
+        return null;
+    }
   }
 
   return (
@@ -82,9 +203,11 @@ export function ChallengeControls({
                   inputMode="numeric"
                   value={decimalDraft}
                   onChange={(e) => onDecimalChange(e.target.value)}
+                  onBlur={onDecimalBlur}
                   placeholder="e.g. 42"
                   className={styles.input}
                   aria-label="Decimal number input"
+                  maxLength={5}
                 />
               </label>
 
@@ -95,9 +218,11 @@ export function ChallengeControls({
                   inputMode="numeric"
                   value={binaryDraft}
                   onChange={(e) => onBinaryChange(e.target.value)}
+                  onBlur={onBinaryBlur}
                   placeholder="e.g. 00101010"
                   className={styles.input}
                   aria-label="Binary digits input"
+                  maxLength={12}
                 />
               </label>
             </div>
@@ -162,85 +287,7 @@ export function ChallengeControls({
 
             <div className={styles.tierCaption}>{getTierLabel(tier)}</div>
 
-            {speedRoundFinished ? (
-              <StateFeedback
-                kind="empty"
-                title="Time’s Up on Speed Round!"
-                description={`You solved ${solvedCount} puzzles total! Turn Speed Mode off or restart for another 60s sprint.`}
-                actionLabel="Play Another 60s Sprint"
-                onAction={() => onToggleSpeedTimer(true)}
-              />
-            ) : mode === 'build' ? (
-              <div className={styles.missionBox}>
-                <div>
-                  <span className={styles.missionEyebrow}>
-                    MISSION: BUILD THIS NUMBER
-                  </span>
-                  <div className={styles.targetRow}>
-                    <span className={styles.targetNumber}>{targetNumber}</span>
-                    <span className={styles.currentStatus}>
-                      Your switches currently equal: <strong>{currentDecimal}</strong>
-                    </span>
-                  </div>
-                </div>
-
-                <div className={styles.challengeActions}>
-                  <SuperellipseButton variant="secondary" onClick={onRequestHint}>
-                    Need a Hint?
-                  </SuperellipseButton>
-                  <SuperellipseButton variant="ghost" onClick={onResetBits}>
-                    Reset Switches
-                  </SuperellipseButton>
-                  {attemptStatus === 'correct' ? (
-                    <SuperellipseButton variant="success" onClick={onNextChallenge}>
-                      Next Puzzle →
-                    </SuperellipseButton>
-                  ) : (
-                    <SuperellipseButton variant="ghost" onClick={onNextChallenge}>
-                      Skip Number
-                    </SuperellipseButton>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <form className={styles.missionBox} onSubmit={handleDecodeFormSubmit}>
-                <div className={styles.decodePrompt}>
-                  <span className={styles.missionEyebrow}>
-                    MISSION: READ THE SWITCHES & TYPE THE NUMBER
-                  </span>
-                  <div className={styles.decodeInputRow}>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      value={decodeGuessDraft}
-                      onChange={(e) => onDecodeGuessChange(e.target.value)}
-                      placeholder="Type decimal (0–255)"
-                      className={styles.input}
-                      aria-label="Decoded decimal answer"
-                      disabled={attemptStatus === 'correct'}
-                    />
-                    {attemptStatus === 'correct' ? (
-                      <SuperellipseButton variant="success" onClick={onNextChallenge}>
-                        Next Puzzle →
-                      </SuperellipseButton>
-                    ) : (
-                      <SuperellipseButton type="submit" variant="primary">
-                        Check Answer
-                      </SuperellipseButton>
-                    )}
-                  </div>
-                </div>
-
-                <div className={styles.challengeActions}>
-                  <SuperellipseButton variant="secondary" onClick={onRequestHint}>
-                    Need a Hint?
-                  </SuperellipseButton>
-                  <SuperellipseButton variant="ghost" onClick={onNextChallenge}>
-                    Skip Puzzle
-                  </SuperellipseButton>
-                </div>
-              </form>
-            )}
+            {renderChallengeBody()}
 
             {feedbackMessage ? (
               <div

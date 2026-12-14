@@ -1,5 +1,5 @@
 import type { BitValue } from '../logic/binaryMath';
-import type { BinaryMode } from '../logic/binaryChallenges';
+import type { BinaryMode, DecodeDirection } from '../logic/binaryChallenges';
 import type { AttemptStatus } from '../slice/binarySlice';
 import styles from './ComputerMonitor.module.css';
 
@@ -7,6 +7,7 @@ interface ComputerMonitorProps {
   bits: readonly BitValue[];
   binaryString: string;
   decimalValue: number;
+  decodeDirection?: DecodeDirection;
   equationText: string;
   funFact: string;
   mode: BinaryMode;
@@ -18,13 +19,21 @@ export function ComputerMonitor({
   bits,
   binaryString,
   decimalValue,
+  decodeDirection = 'binary-to-decimal',
   equationText,
   funFact,
   mode,
   attemptStatus,
   isMastered,
 }: ComputerMonitorProps) {
-  const hideAnswerInDecode = mode === 'decode' && attemptStatus !== 'correct';
+  const hideAnswerInDecode =
+    mode === 'decode' &&
+    attemptStatus !== 'correct' &&
+    decodeDirection === 'binary-to-decimal';
+  const hideBinaryInReverseDecode =
+    mode === 'decode' &&
+    attemptStatus !== 'correct' &&
+    decodeDirection === 'decimal-to-binary';
   const isSuccess = attemptStatus === 'correct';
 
   return (
@@ -70,13 +79,17 @@ export function ComputerMonitor({
           <div className={styles.equationBox}>
             {hideAnswerInDecode
               ? 'Add the GREEN switches to reveal the hidden number!'
-              : equationText}
+              : hideBinaryInReverseDecode
+                ? `Convert ${decimalValue} into 8-bit 0s and 1s!`
+                : equationText}
           </div>
 
           <p className={styles.factBox}>
             {hideAnswerInDecode
               ? 'Tip: Add the numbers under each glowing GREEN switch.'
-              : funFact}
+              : hideBinaryInReverseDecode
+                ? 'Tip: Subtract the biggest power of 2 (128, 64, 32...) that fits!'
+                : funFact}
           </p>
         </div>
       </div>
@@ -87,7 +100,7 @@ export function ComputerMonitor({
 
       {isMastered ? (
         <div className={`squircle-btn ${styles.masteryBadge}`} role="status">
-          Binary Mastered! Ready for Logic Gates next!
+          Binary Mastered! Try Morse Code next!
         </div>
       ) : null}
     </aside>

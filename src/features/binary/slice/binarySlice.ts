@@ -17,6 +17,7 @@ import {
   MASTERY_GOAL,
   type BinaryMode,
   type ChallengeTier,
+  type DecodeDirection,
 } from '../logic/binaryChallenges';
 
 export type AttemptStatus = 'idle' | 'correct' | 'hint' | 'wrong-guess';
@@ -26,6 +27,7 @@ export interface BinaryState {
   bits: BitValue[];
   showIntro: boolean;
   tier: ChallengeTier;
+  decodeDirection: DecodeDirection;
   targetNumber: number | null;
   puzzleBits: BitValue[];
   solvedCount: number;
@@ -41,6 +43,7 @@ const initialState: BinaryState = {
   bits: createEmptyBits(),
   showIntro: true,
   tier: 'starter-4bit',
+  decodeDirection: 'binary-to-decimal',
   targetNumber: null,
   puzzleBits: createEmptyBits(),
   solvedCount: 0,
@@ -56,16 +59,20 @@ function applyMatchSuccess(state: BinaryState, message: string): void {
   state.feedbackMessage = message;
   state.solvedCount += 1;
   state.streak += 1;
-  // Graduate learners smoothly from 4-bit starter puzzles to full 8-bit
   if (state.tier === 'starter-4bit' && state.solvedCount >= 3) {
     state.tier = 'full-8bit';
   }
 }
 
 function startFreshChallenge(state: BinaryState): void {
-  const challenge = buildChallengeState(state.tier, state.targetNumber);
+  const challenge = buildChallengeState(
+    state.tier,
+    state.targetNumber,
+    state.solvedCount,
+  );
   state.targetNumber = challenge.targetNumber;
   state.puzzleBits = challenge.puzzleBits;
+  state.decodeDirection = challenge.decodeDirection;
   state.bits = createEmptyBits();
   state.lastAttemptStatus = 'idle';
   state.feedbackMessage = null;
@@ -83,13 +90,17 @@ export const binarySlice = createSlice({
       state.lastAttemptStatus = 'idle';
       state.feedbackMessage = null;
 
-      if (nextMode === 'explore') {
-        state.targetNumber = null;
-        state.puzzleBits = createEmptyBits();
-        return;
+      switch (nextMode) {
+        case 'explore':
+          state.targetNumber = null;
+          state.puzzleBits = createEmptyBits();
+          state.decodeDirection = 'binary-to-decimal';
+          break;
+        case 'build':
+        case 'decode':
+          startFreshChallenge(state);
+          break;
       }
-
-      startFreshChallenge(state);
     },
 
     toggleBit(state, action: PayloadAction<number>) {
@@ -141,12 +152,13 @@ export const binarySlice = createSlice({
       if (state.mode === 'decode') {
         return;
       }
+      if (state.mode === 'build' && state.lastAttemptStatus === 'correct') {
+        return;
+      }
       state.bits = createEmptyBits();
       state.errorMessage = null;
-      if (state.lastAttemptStatus !== 'correct') {
-        state.lastAttemptStatus = 'idle';
-        state.feedbackMessage = null;
-      }
+      state.lastAttemptStatus = 'idle';
+      state.feedbackMessage = null;
     },
 
     setTier(state, action: PayloadAction<ChallengeTier>) {
@@ -157,24 +169,38 @@ export const binarySlice = createSlice({
     },
 
     requestHint(state) {
-      if (state.mode === 'build' && state.targetNumber !== null) {
-        const hint = buildConversionHint(state.bits, state.targetNumber);
-        if (hint.status === 'correct') {
-          applyMatchSuccess(state, hint.message);
-        } else {
-          state.lastAttemptStatus = 'hint';
-          state.feedbackMessage = hint.message;
+      switch (state.mode) {
+        case 'build': {
+          if (state.targetNumber === null || state.lastAttemptStatus === 'correct') {
+            return;
+          }
+          const hint = buildConversionHint(state.bits, state.targetNumber);
+          if (hint.status === 'correct') {
+            applyMatchSuccess(state, hint.message);
+          } else {
+            state.lastAttemptStatus = 'hint';
+            state.feedbackMessage = hint.message;
+          }
+          break;
         }
-        return;
-      }
-
-      if (state.mode === 'decode') {
-        const active = getActivePlaceValues(state.puzzleBits);
-        state.lastAttemptStatus = 'hint';
-        state.feedbackMessage =
-          active.length === 0
-            ? 'All switches are 0, so the answer is 0.'
-            : `Add up the glowing GREEN switches: ${active.join(' + ')} = ?`;
+        case 'decode': {
+          if (state.lastAttemptStatus === 'correct') {
+            return;
+          }
+          const active = getActivePlaceValues(state.puzzleBits);
+          state.lastAttemptStatus = 'hint';
+          if (state.decodeDirection === 'decimal-to-binary') {
+            state.feedbackMessage = `Break ${state.targetNumber ?? 0} into switch values: ${active.join(' + ')}. Put 1 in those spots and 0 everywhere else!`;
+          } else {
+            state.feedbackMessage =
+              active.length === 0
+                ? 'All switches are 0, so the answer is 0.'
+                : `Add up the glowing GREEN switches: ${active.join(' + ')} = ?`;
+          }
+          break;
+        }
+        case 'explore':
+          break;
       }
     },
 
@@ -187,14 +213,19 @@ export const binarySlice = createSlice({
       state.errorMessage = null;
 
       if (guess === actual) {
-        applyMatchSuccess(
-          state,
-          `Spot on! ${bitsToBinaryString(state.puzzleBits)} equals ${actual}!`,
-        );
+        const msg =
+          state.decodeDirection === 'decimal-to-binary'
+            ? `Spot on! ${actual} in binary is ${bitsToBinaryString(state.puzzleBits)}!`
+            : `Spot on! ${bitsToBinaryString(state.puzzleBits)} equals ${actual}!`;
+        applyMatchSuccess(state, msg);
       } else {
         state.streak = 0;
         state.lastAttemptStatus = 'wrong-guess';
-        state.feedbackMessage = buildDecodeHint(state.puzzleBits, guess);
+        state.feedbackMessage = buildDecodeHint(
+          state.puzzleBits,
+          guess,
+          state.decodeDirection,
+        );
       }
     },
 

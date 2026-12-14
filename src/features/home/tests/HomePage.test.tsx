@@ -4,7 +4,7 @@ import { AppProviders } from '../../../app/providers';
 import { HomePage } from '../components/HomePage';
 
 describe('HomePage', () => {
-  it('renders Byte mascot, instructions, and enabled Learn Binary tile only', () => {
+  it('renders compact home with Learn Binary and Learn Morse Code unlocked and planned modules hidden', () => {
     render(
       <AppProviders>
         <HomePage />
@@ -12,12 +12,15 @@ describe('HomePage', () => {
     );
 
     expect(screen.getByText('The Junior Decrypter')).toBeInTheDocument();
-    expect(screen.getByText('How to get started')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /learn binary/i })).toHaveAttribute(
       'href',
       '/binary',
     );
+    expect(screen.getByRole('link', { name: /learn morse code/i })).toHaveAttribute(
+      'href',
+      '/morse',
+    );
     // Unfinished modules remain hidden behind feature flags per Rules.md
-    expect(screen.queryByRole('link', { name: /morse/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /logic gates/i })).not.toBeInTheDocument();
   });
 });

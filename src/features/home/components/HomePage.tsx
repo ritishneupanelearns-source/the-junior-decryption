@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom';
-import { getEnabledModules } from '../../../app/moduleRegistry';
-import { APP_COPY, InstructionBanner, MascotGuide, StateFeedback } from '../../../shared';
+import { getEnabledModules, type LearningModuleMeta } from '../../../app/moduleRegistry';
+import { APP_COPY, StateFeedback } from '../../../shared';
 import { TopicIcon } from './TopicIcon';
 import styles from './HomePage.module.css';
+
+const MODULE_PREVIEW: Partial<Record<LearningModuleMeta['id'], string>> = {
+  binary: '00101010  →  42',
+  morse: '• • •   — — —   • • •   (SOS)',
+};
 
 export function HomePage() {
   const modules = getEnabledModules();
@@ -15,20 +20,12 @@ export function HomePage() {
         <p className={styles.tagline}>{APP_COPY.brandTagline}</p>
       </header>
 
-      <MascotGuide
-        title={APP_COPY.homeMascotTitle}
-        message={APP_COPY.homeMascotMessage}
-        mood="happy"
-      />
-
-      <InstructionBanner
-        heading={APP_COPY.homeInstructionsHeading}
-        steps={APP_COPY.homeInstructions}
-      />
+      <section className={styles.coachBar} aria-label="Byte quick welcome">
+        <span className={styles.coachBadge}>Byte</span>
+        <p className={styles.coachText}>{APP_COPY.homeMascotMessage}</p>
+      </section>
 
       <section aria-label="Learning Topics">
-        <h2 className={styles.sectionTitle}>Pick a Topic to Start</h2>
-
         {modules.length === 0 ? (
           <StateFeedback
             kind="empty"
@@ -45,16 +42,21 @@ export function HomePage() {
                 className={`squircle-shadow-wrap ${styles.tileLink}`}
               >
                 <article className={`squircle-card ${styles.tileCard}`}>
-                  <div className={styles.tileBadge}>{mod.badgeText}</div>
-                  <div className={styles.iconBox}>
-                    <TopicIcon icon={mod.icon} />
+                  <div className={styles.cardTop}>
+                    <div className={styles.iconBox}>
+                      <TopicIcon icon={mod.icon} />
+                    </div>
+                    <span className={styles.tileBadge}>{mod.badgeText}</span>
                   </div>
-                  <h3 className={styles.tileTitle}>{mod.title}</h3>
+
+                  <h2 className={styles.tileTitle}>{mod.title}</h2>
                   <p className={styles.tileTagline}>{mod.tagline}</p>
-                  <p className={styles.tileWhy}>
-                    <strong>Why it matters:</strong> {mod.whyItMatters}
-                  </p>
-                  <span className={styles.startCta}>Open Lesson →</span>
+
+                  {MODULE_PREVIEW[mod.id] ? (
+                    <div className={styles.previewChip}>{MODULE_PREVIEW[mod.id]}</div>
+                  ) : null}
+
+                  <span className={styles.startCta}>Play Now →</span>
                 </article>
               </Link>
             ))}

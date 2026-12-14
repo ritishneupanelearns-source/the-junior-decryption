@@ -17,10 +17,13 @@ function renderBinaryPage() {
 }
 
 describe('BinaryPage', () => {
-  it('shows the Why Binary mascot intro and lets the learner dismiss it', () => {
+  it('shows the Why Binary explainer intro, mode guide in top panel, and rotating fun facts', () => {
     renderBinaryPage();
 
     expect(screen.getByText('Why does Binary matter?')).toBeInTheDocument();
+    expect(screen.getByText('How Explore Mode Works')).toBeInTheDocument();
+    expect(screen.getByText('Fun Fact 1/5')).toBeInTheDocument();
+
     fireEvent.click(screen.getByRole('button', { name: /got it/i }));
     expect(screen.getByText('Experiment with the 8 switches!')).toBeInTheDocument();
   });
@@ -37,38 +40,37 @@ describe('BinaryPage', () => {
     expect(screen.getByText('8 + 1 = 9')).toBeInTheDocument();
     expect(screen.getByText('00001001')).toBeInTheDocument();
 
-    // Keyboard shortcut 'r' resets all switches
     fireEvent.keyDown(window, { key: 'r' });
     expect(screen.getByText('00000000')).toBeInTheDocument();
   });
 
-  it('syncs decimal input with switches and displays clear errors on invalid input', () => {
+  it('handles decimal/binary input edge cases cleanly and normalizes on blur', () => {
     renderBinaryPage();
 
     const decimalInput = screen.getByLabelText('Decimal number input');
-    fireEvent.change(decimalInput, { target: { value: '42' } });
+    fireEvent.change(decimalInput, { target: { value: '0042' } });
 
     expect(screen.getByText('00101010')).toBeInTheDocument();
     expect(screen.getByText('32 + 8 + 2 = 42')).toBeInTheDocument();
+
+    fireEvent.blur(decimalInput);
+    expect(decimalInput).toHaveValue('42');
 
     fireEvent.change(decimalInput, { target: { value: '300' } });
     expect(screen.getByRole('alert')).toHaveTextContent('255');
   });
 
-  it('completes a Build Number challenge and supports Decode Binary hints', () => {
+  it('completes a Make Binary Number challenge and supports Decode Binary in both directions', () => {
     const { store } = renderBinaryPage();
 
-    expect(screen.getByText('How Explore Mode Works')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /2\. build number/i }));
-    expect(screen.getByText('How Build Number Works')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /2\. make binary number/i }));
+    expect(screen.getByText('How Make Binary Number Works')).toBeInTheDocument();
     const target = store.getState().binary.targetNumber ?? 0;
     expect(target).toBeGreaterThan(0);
 
-    // Ask for a hint while at 0
     fireEvent.click(screen.getByRole('button', { name: /need a hint/i }));
     expect(screen.getByText(/you have 0/i)).toBeInTheDocument();
 
-    // Flip switches matching target bits
     const targetBits = target.toString(2).padStart(8, '0');
     const switches = screen.getAllByRole('switch');
     for (let i = 0; i < 8; i += 1) {
@@ -83,18 +85,19 @@ describe('BinaryPage', () => {
     expect(store.getState().binary.solvedCount).toBe(1);
     expect(screen.getByRole('button', { name: /next puzzle/i })).toBeInTheDocument();
 
-    // Switch to Decode mode and test wrong guess hint + right answer
+    // Switch to Decode Binary: puzzle #2 alternates to decimal-to-binary since solvedCount === 1
     fireEvent.click(screen.getByRole('button', { name: /3\. decode binary/i }));
     expect(screen.getByText('How Decode Binary Works')).toBeInTheDocument();
     const decodeTarget = store.getState().binary.targetNumber ?? 0;
-    const wrongGuess = decodeTarget === 1 ? '2' : '1';
+    const direction = store.getState().binary.decodeDirection;
 
     const answerInput = screen.getByLabelText('Decoded decimal answer');
-    fireEvent.change(answerInput, { target: { value: wrongGuess } });
-    fireEvent.click(screen.getByRole('button', { name: /check answer/i }));
-    expect(screen.getByText(/add only the green switches/i)).toBeInTheDocument();
+    const expectedAnswer =
+      direction === 'decimal-to-binary'
+        ? decodeTarget.toString(2).padStart(8, '0')
+        : String(decodeTarget);
 
-    fireEvent.change(answerInput, { target: { value: String(decodeTarget) } });
+    fireEvent.change(answerInput, { target: { value: expectedAnswer } });
     fireEvent.click(screen.getByRole('button', { name: /check answer/i }));
     expect(store.getState().binary.solvedCount).toBe(2);
   });

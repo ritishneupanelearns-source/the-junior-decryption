@@ -42,7 +42,6 @@ export function useBinaryController() {
   const monitorFact = useAppSelector(selectMonitorFact);
   const isMastered = useAppSelector(selectIsMastered);
 
-  // Local text drafts stay in component/hook state per Rules.md
   const [decimalDraft, setDecimalDraft] = useState<string>('0');
   const [binaryDraft, setBinaryDraft] = useState<string>('00000000');
   const [decodeGuessDraft, setDecodeGuessDraft] = useState<string>('');
@@ -59,20 +58,29 @@ export function useBinaryController() {
       if (state.mode === 'decode') {
         return;
       }
+      if (state.mode === 'build' && state.lastAttemptStatus === 'correct') {
+        return;
+      }
       dispatch(toggleBit(index));
       const nextBits = state.bits.map((b, i) =>
         i === index ? ((b === 1 ? 0 : 1) as BitValue) : b,
       );
       syncDraftsToBits(nextBits);
     },
-    [dispatch, state.mode, state.bits, syncDraftsToBits],
+    [dispatch, state.bits, state.lastAttemptStatus, state.mode, syncDraftsToBits],
   );
 
   const handleResetBits = useCallback(() => {
+    if (state.mode === 'decode') {
+      return;
+    }
+    if (state.mode === 'build' && state.lastAttemptStatus === 'correct') {
+      return;
+    }
     dispatch(resetBits());
     setDecimalDraft('0');
     setBinaryDraft('00000000');
-  }, [dispatch]);
+  }, [dispatch, state.lastAttemptStatus, state.mode]);
 
   const handleDecimalChange = useCallback(
     (raw: string) => {
@@ -87,11 +95,17 @@ export function useBinaryController() {
         return;
       }
       dispatch(setDecimalQuickValue(parsed.value));
-      const nextBin = parsed.value.toString(2).padStart(8, '0');
-      setBinaryDraft(nextBin);
+      setBinaryDraft(parsed.value.toString(2).padStart(8, '0'));
     },
     [dispatch],
   );
+
+  const handleDecimalBlur = useCallback(() => {
+    // Re-sync empty or leading-zero input cleanly with live switches
+    setDecimalDraft(String(displayedDecimal));
+    setBinaryDraft(displayedBinaryString);
+    dispatch(setErrorMessage(null));
+  }, [dispatch, displayedBinaryString, displayedDecimal]);
 
   const handleBinaryChange = useCallback(
     (raw: string) => {
@@ -111,14 +125,44 @@ export function useBinaryController() {
     [dispatch],
   );
 
+  const handleBinaryBlur = useCallback(() => {
+    setBinaryDraft(displayedBinaryString);
+    setDecimalDraft(String(displayedDecimal));
+    dispatch(setErrorMessage(null));
+  }, [dispatch, displayedBinaryString, displayedDecimal]);
+
+  const handleDecodeGuessChange = useCallback(
+    (raw: string) => {
+      setDecodeGuessDraft(raw);
+      if (state.errorMessage) {
+        dispatch(setErrorMessage(null));
+      }
+    },
+    [dispatch, state.errorMessage],
+  );
+
   const handleDecodeSubmit = useCallback(() => {
-    const parsed = parseDecimalInput(decodeGuessDraft);
-    if (!parsed.ok) {
-      dispatch(setErrorMessage(parsed.error));
-      return;
+    switch (state.decodeDirection) {
+      case 'decimal-to-binary': {
+        const parsed = parseBinaryInput(decodeGuessDraft);
+        if (!parsed.ok) {
+          dispatch(setErrorMessage(parsed.error));
+          return;
+        }
+        dispatch(submitDecodeGuess(bitsToDecimal(parsed.value)));
+        break;
+      }
+      case 'binary-to-decimal': {
+        const parsed = parseDecimalInput(decodeGuessDraft);
+        if (!parsed.ok) {
+          dispatch(setErrorMessage(parsed.error));
+          return;
+        }
+        dispatch(submitDecodeGuess(parsed.value));
+        break;
+      }
     }
-    dispatch(submitDecodeGuess(parsed.value));
-  }, [decodeGuessDraft, dispatch]);
+  }, [decodeGuessDraft, dispatch, state.decodeDirection]);
 
   const handleSelectMode = useCallback(
     (mode: BinaryMode) => {
@@ -158,7 +202,6 @@ export function useBinaryController() {
     [dispatch],
   );
 
-  // Keyboard shortcuts: keys 1..8 toggle switches left-to-right when not typing in an input
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       const target = event.target;
@@ -169,8 +212,7 @@ export function useBinaryController() {
         return;
       }
       if (event.key >= '1' && event.key <= '8') {
-        const index = Number(event.key) - 1;
-        handleToggleBit(index);
+        handleToggleBit(Number(event.key) - 1);
       } else if (event.key.toLowerCase() === 'r') {
         handleResetBits();
       }
@@ -180,7 +222,6 @@ export function useBinaryController() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleResetBits, handleToggleBit]);
 
-  // Optional speed timer countdown in challenge modes
   useEffect(() => {
     if (!state.speedTimerEnabled || state.mode === 'explore' || speedRoundFinished) {
       return;
@@ -210,13 +251,15 @@ export function useBinaryController() {
     decimalDraft,
     binaryDraft,
     decodeGuessDraft,
-    setDecodeGuessDraft,
     secondsLeft,
     speedRoundFinished,
     handleToggleBit,
     handleResetBits,
     handleDecimalChange,
+    handleDecimalBlur,
     handleBinaryChange,
+    handleBinaryBlur,
+    handleDecodeGuessChange,
     handleDecodeSubmit,
     handleSelectMode,
     handleSelectTier,

@@ -25,15 +25,14 @@ export const MODULE_REGISTRY: readonly LearningModuleMeta[] = [
     badgeText: 'Start Here • 8 Switches',
     enabled: featureFlags.binary,
   },
-  // TODO(MOD-001): Enable once Learn Morse Code is implemented end-to-end.
   {
     id: 'morse',
     title: 'Learn Morse Code',
-    tagline: 'Decode dots and dashes like a secret agent.',
+    tagline: 'Send dots, dashes, flashing light & real beeps!',
     whyItMatters: 'Send messages with light flashes and sound beeps.',
     route: '/morse',
     icon: 'morse',
-    badgeText: 'Coming Next',
+    badgeText: 'New • Audio & Tree',
     enabled: featureFlags.morse,
   },
   // TODO(MOD-002): Enable once Clock & Compass module is implemented end-to-end.

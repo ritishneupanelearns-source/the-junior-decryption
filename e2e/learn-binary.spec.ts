@@ -23,8 +23,8 @@ test('kid can navigate from starting page and explore + solve binary puzzles', a
   await expect(page.getByText('00101010')).toBeVisible();
   await expect(page.getByText('32 + 8 + 2 = 42')).toBeVisible();
 
-  // Switch to Build Number mode and solve the target
-  await page.getByRole('button', { name: /2\. build number/i }).click();
+  // Switch to Make Binary Number mode and solve the target
+  await page.getByRole('button', { name: /2\. make binary number/i }).click();
   const targetText = await page.locator('[class*="targetNumber"]').textContent();
   const target = Number(targetText?.trim() ?? '0');
   expect(target).toBeGreaterThan(0);

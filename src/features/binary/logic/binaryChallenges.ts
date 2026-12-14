@@ -7,6 +7,7 @@ import {
 
 export type BinaryMode = 'explore' | 'build' | 'decode';
 export type ChallengeTier = 'starter-4bit' | 'full-8bit';
+export type DecodeDirection = 'binary-to-decimal' | 'decimal-to-binary';
 
 export const MASTERY_GOAL = 6;
 export const STARTER_4BIT_MAX = 15;
@@ -22,16 +23,27 @@ export function pickNextTarget(
   previousTarget: number | null,
   randomFn: () => number = Math.random,
 ): number {
-  const pool = tier === 'starter-4bit' ? STARTER_TARGETS : FULL_TARGETS;
+  let pool: readonly number[];
+  switch (tier) {
+    case 'starter-4bit':
+      pool = STARTER_TARGETS;
+      break;
+    case 'full-8bit':
+      pool = FULL_TARGETS;
+      break;
+  }
   const candidates = pool.filter((n) => n !== previousTarget);
   const index = Math.floor(randomFn() * candidates.length);
-  return candidates[index] ?? pool[0];
+  return candidates[index] ?? pool[0] ?? 1;
 }
 
 export function getTierLabel(tier: ChallengeTier): string {
-  return tier === 'starter-4bit'
-    ? 'Starter (4 Switches • 1 to 15)'
-    : 'Explorer (All 8 Switches • 16 to 255)';
+  switch (tier) {
+    case 'starter-4bit':
+      return 'Starter (4 Switches • 1 to 15)';
+    case 'full-8bit':
+      return 'Explorer (All 8 Switches • 16 to 255)';
+  }
 }
 
 export function buildConversionHint(
@@ -58,26 +70,47 @@ export function buildConversionHint(
   };
 }
 
-export function buildDecodeHint(puzzleBits: readonly BitValue[], guess: number): string {
+export function buildDecodeHint(
+  puzzleBits: readonly BitValue[],
+  guess: number,
+  direction: DecodeDirection = 'binary-to-decimal',
+): string {
   const actual = bitsToDecimal(puzzleBits);
   const activeTerms = getActivePlaceValues(puzzleBits);
-  if (guess === actual) {
-    return `Spot on! ${activeTerms.join(' + ')} = ${actual}.`;
+
+  switch (direction) {
+    case 'decimal-to-binary': {
+      const bitStr = puzzleBits.join('');
+      if (guess === actual) {
+        return `Spot on! ${actual} = ${bitStr}.`;
+      }
+      return `Not quite! Split ${actual} into switch powers of 2: ${activeTerms.join(' + ')}. Flip those places to 1!`;
+    }
+    case 'binary-to-decimal': {
+      if (guess === actual) {
+        return `Spot on! ${activeTerms.join(' + ')} = ${actual}.`;
+      }
+      if (activeTerms.length === 0) {
+        return 'Look closely: all switches are red (0), so the total is 0.';
+      }
+      return `Not quite ${guess}. Add only the GREEN switches: ${activeTerms.join(' + ')} = ?`;
+    }
   }
-  if (activeTerms.length === 0) {
-    return 'Look closely: all switches are red (0), so the total is 0.';
-  }
-  return `Not quite ${guess}. Add only the GREEN switches: ${activeTerms.join(' + ')} = ?`;
 }
 
 export function buildChallengeState(
   tier: ChallengeTier,
   previousTarget: number | null,
+  solvedCount: number = 0,
   randomFn: () => number = Math.random,
-): { targetNumber: number; puzzleBits: BitValue[] } {
+): { targetNumber: number; puzzleBits: BitValue[]; decodeDirection: DecodeDirection } {
   const targetNumber = pickNextTarget(tier, previousTarget, randomFn);
+  // Alternate between Binary->Decimal and Decimal->Binary after puzzle #1
+  const decodeDirection: DecodeDirection =
+    solvedCount % 2 === 1 ? 'decimal-to-binary' : 'binary-to-decimal';
   return {
     targetNumber,
     puzzleBits: decimalToBits(targetNumber),
+    decodeDirection,
   };
 }
