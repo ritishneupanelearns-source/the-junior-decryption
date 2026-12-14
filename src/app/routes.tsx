@@ -2,6 +2,7 @@ import { Link, Route, Routes } from 'react-router-dom';
 import { BinaryPage } from '../features/binary';
 import { HomePage } from '../features/home';
 import { MorsePage } from '../features/morse';
+import { PasswordPage } from '../features/password';
 import { APP_COPY, StateFeedback } from '../shared';
 
 function NotFoundPage() {
@@ -40,6 +41,7 @@ export function AppRoutes() {
       <Route path="/" element={<HomePage />} />
       <Route path="/binary" element={<BinaryPage />} />
       <Route path="/morse" element={<MorsePage />} />
+      <Route path="/password-labs" element={<PasswordPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

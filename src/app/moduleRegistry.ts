@@ -1,7 +1,7 @@
 import { featureFlags, type FeatureFlagKey } from './featureFlags';
 
 export type ModuleIconId =
-  'binary' | 'morse' | 'clock-compass' | 'logic-gates' | 'typing';
+  'binary' | 'morse' | 'password-labs' | 'clock-compass' | 'logic-gates' | 'typing';
 
 export interface LearningModuleMeta {
   id: FeatureFlagKey;
@@ -32,8 +32,18 @@ export const MODULE_REGISTRY: readonly LearningModuleMeta[] = [
     whyItMatters: 'Send messages with light flashes and sound beeps.',
     route: '/morse',
     icon: 'morse',
-    badgeText: 'New • Audio & Tree',
+    badgeText: 'Audio & Tree',
     enabled: featureFlags.morse,
+  },
+  {
+    id: 'passwordLabs',
+    title: 'Password Labs',
+    tagline: 'Build unbreakable passwords and beat the hacker clock!',
+    whyItMatters: 'Strong passwords keep hackers out using smart length and variety.',
+    route: '/password-labs',
+    icon: 'password-labs',
+    badgeText: 'Crack Clock',
+    enabled: featureFlags.passwordLabs,
   },
   // TODO(MOD-002): Enable once Clock & Compass module is implemented end-to-end.
   {

@@ -1,10 +1,12 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { binaryReducer } from '../features/binary';
 import { morseReducer } from '../features/morse';
+import { passwordReducer } from '../features/password';
 
 const rootReducer = combineReducers({
   binary: binaryReducer,
   morse: morseReducer,
+  password: passwordReducer,
 });
 
 export function createAppStore(preloadedState?: Partial<RootState>) {

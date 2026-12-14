@@ -56,6 +56,26 @@ const ICON_RENDERERS: Record<ModuleIconId, () => JSX.Element> = {
       <circle cx="77" cy="32" r="9" fill="#8347e5" />
     </svg>
   ),
+  'password-labs': () => (
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
+      <path
+        d="M48 8 L72 16 V32 C72 46 61 54 48 58 C35 54 24 46 24 32 V16 Z"
+        fill="#21103d"
+        stroke="#8347e5"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      <rect x="37" y="29" width="22" height="16" rx="5" fill="#8347e5" />
+      <path
+        d="M42 29 V24 A6 6 0 0 1 54 24 V29"
+        fill="none"
+        stroke="#dfd0fe"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+      <circle cx="48" cy="37" r="2.5" fill="#22c55e" />
+    </svg>
+  ),
   'clock-compass': () => (
     <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
       <circle cx="48" cy="32" r="24" fill="#dfd0fe" stroke="#6b35c4" strokeWidth="4" />

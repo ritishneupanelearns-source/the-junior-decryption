@@ -7,6 +7,7 @@ import styles from './HomePage.module.css';
 const MODULE_PREVIEW: Partial<Record<LearningModuleMeta['id'], string>> = {
   binary: '00101010  →  42',
   morse: '• • •   — — —   • • •   (SOS)',
+  passwordLabs: 'purple-Otter-42!  →  Centuries',
 };
 
 export function HomePage() {
