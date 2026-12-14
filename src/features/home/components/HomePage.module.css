@@ -1,0 +1,118 @@
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.hero {
+  text-align: center;
+  display: grid;
+  gap: 0.45rem;
+  justify-items: center;
+}
+
+.pill {
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: var(--purple-200);
+  color: var(--purple-900);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  color: var(--purple-900);
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+.sectionTitle {
+  margin: 0 0 0.85rem;
+  font-size: 1.25rem;
+  color: var(--purple-900);
+}
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.25rem;
+}
+
+.tileLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 150ms ease;
+}
+
+.tileLink:hover {
+  transform: translateY(-4px);
+}
+
+.tileCard {
+  height: 100%;
+  padding: 1.45rem;
+  background: linear-gradient(155deg, #ffffff 0%, #f3ebff 100%);
+  border: 2px solid var(--purple-300);
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.tileBadge {
+  width: fit-content;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--purple-600);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.iconBox {
+  width: fit-content;
+  padding: 0.65rem 0.9rem;
+  border-radius: 20px;
+  background: var(--purple-100);
+}
+
+.tileTitle {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--purple-900);
+}
+
+.tileTagline {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--purple-700);
+}
+
+.tileWhy {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.startCta {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.5rem 0.95rem;
+  border-radius: 14px;
+  background: var(--purple-600);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+}

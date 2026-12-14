@@ -1,0 +1,105 @@
+import type { JSX } from 'react';
+import type { ModuleIconId } from '../../../app/moduleRegistry';
+
+const ICON_RENDERERS: Record<ModuleIconId, () => JSX.Element> = {
+  binary: () => (
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
+      <rect x="4" y="8" width="42" height="48" rx="14" fill="#21103d" />
+      <text
+        x="25"
+        y="30"
+        textAnchor="middle"
+        fill="#22c55e"
+        fontSize="16"
+        fontWeight="800"
+        fontFamily="monospace"
+      >
+        01
+      </text>
+      <text
+        x="25"
+        y="47"
+        textAnchor="middle"
+        fill="#dfd0fe"
+        fontSize="13"
+        fontWeight="800"
+        fontFamily="monospace"
+      >
+        10
+      </text>
+      <path
+        d="M50 32 H61 M57 26 L63 32 L57 38"
+        stroke="#8347e5"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      <rect x="65" y="12" width="27" height="40" rx="12" fill="#8347e5" />
+      <text
+        x="78.5"
+        y="38"
+        textAnchor="middle"
+        fill="#ffffff"
+        fontSize="20"
+        fontWeight="900"
+        fontFamily="monospace"
+      >
+        6
+      </text>
+    </svg>
+  ),
+  morse: () => (
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
+      <circle cx="20" cy="32" r="9" fill="#8347e5" />
+      <rect x="36" y="24" width="28" height="16" rx="8" fill="#4f2791" />
+      <circle cx="77" cy="32" r="9" fill="#8347e5" />
+    </svg>
+  ),
+  'clock-compass': () => (
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
+      <circle cx="48" cy="32" r="24" fill="#dfd0fe" stroke="#6b35c4" strokeWidth="4" />
+      <line
+        x1="48"
+        y1="32"
+        x2="48"
+        y2="18"
+        stroke="#21103d"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+      <line
+        x1="48"
+        y1="32"
+        x2="60"
+        y2="36"
+        stroke="#8347e5"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  ),
+  'logic-gates': () => (
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
+      <path d="M24 14 H50 A18 18 0 0 1 50 50 H24 Z" fill="#8347e5" />
+    </svg>
+  ),
+  typing: () => (
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
+      <rect
+        x="14"
+        y="16"
+        width="68"
+        height="32"
+        rx="10"
+        fill="#dfd0fe"
+        stroke="#6b35c4"
+        strokeWidth="3"
+      />
+    </svg>
+  ),
+};
+
+export function TopicIcon({ icon }: { icon: ModuleIconId }) {
+  return ICON_RENDERERS[icon]();
+}

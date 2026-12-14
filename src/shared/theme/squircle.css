@@ -1,0 +1,24 @@
+/*
+ * Apple-style superellipse (squircle) corners without clip-path slicing.
+ * Uses progressive-enhancement `corner-shape: squircle` where supported,
+ * paired with smooth border-radius fallback so borders and text never clip.
+ */
+.squircle-shadow-wrap {
+  display: block;
+}
+
+.squircle-card {
+  border-radius: 26px;
+  corner-shape: squircle;
+  box-shadow: var(--shadow-card);
+}
+
+.squircle-btn {
+  border-radius: 16px;
+  corner-shape: squircle;
+}
+
+.squircle-switch {
+  border-radius: 20px;
+  corner-shape: squircle;
+}

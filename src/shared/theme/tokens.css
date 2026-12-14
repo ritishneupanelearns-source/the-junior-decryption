@@ -1,0 +1,92 @@
+:root {
+  /* Purple-first kid-friendly palette with accessible contrast */
+  --bg-canvas: #f5f0ff;
+  --bg-canvas-accent: #ede4ff;
+  --surface-card: #ffffff;
+  --surface-soft: #f8f4ff;
+  --surface-tint: #ebe0ff;
+  --surface-monitor: #1b1132;
+  --surface-monitor-bezel: #362260;
+
+  --purple-900: #231142;
+  --purple-800: #371b66;
+  --purple-700: #4f2791;
+  --purple-600: #6b35c4;
+  --purple-500: #8347e5;
+  --purple-300: #c4a6fa;
+  --purple-200: #dfd0fe;
+  --purple-100: #f1e9ff;
+
+  --text-primary: #21103d;
+  --text-secondary: #4e3b73;
+  --text-muted: #6c5a91;
+  --text-on-purple: #ffffff;
+
+  /* Switch indicator lights: clear red OFF (0) and green ON (1) */
+  --bit-off-bg: #fee2e2;
+  --bit-off-border: #ef4444;
+  --bit-off-light: #ef4444;
+  --bit-off-text: #991b1b;
+
+  --bit-on-bg: #dcfce7;
+  --bit-on-border: #16a34a;
+  --bit-on-light: #22c55e;
+  --bit-on-text: #14532d;
+
+  /* Feedback accents */
+  --accent-gold: #f59e0b;
+  --accent-gold-bg: #fef3c7;
+  --accent-teal: #0d9488;
+  --accent-cyan: #22d3ee;
+
+  --font-sans:
+    'SF Pro Rounded', 'Nunito', 'Quicksand', ui-rounded, system-ui, -apple-system,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-soft: 0 10px 26px rgba(55, 27, 102, 0.12);
+  --shadow-card: 0 14px 34px rgba(55, 27, 102, 0.14);
+  --shadow-btn: 0 6px 0 rgba(55, 27, 102, 0.28);
+
+  --focus-ring: 0 0 0 4px rgba(131, 71, 229, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(131, 71, 229, 0.14), transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(196, 166, 250, 0.3), transparent 42%),
+    linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-canvas-accent) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

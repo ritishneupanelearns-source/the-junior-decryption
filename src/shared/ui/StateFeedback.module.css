@@ -1,0 +1,50 @@
+.box {
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  border: 2px solid var(--purple-200);
+  background: var(--surface-card);
+}
+
+.loading {
+  background: var(--surface-soft);
+}
+
+.empty {
+  background: var(--surface-soft);
+}
+
+.error {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--purple-100);
+  color: var(--purple-800);
+}
+
+.error .pill {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.title {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.1rem;
+  color: var(--purple-900);
+}
+
+.description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.action {
+  margin-top: 0.9rem;
+}

@@ -1,0 +1,200 @@
+.panel {
+  padding: 1.25rem;
+  background: var(--surface-card);
+  border: 2px solid var(--purple-200);
+}
+
+.exploreArea,
+.challengeArea {
+  display: grid;
+  gap: 1rem;
+}
+
+.inputRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.fieldLabel {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--purple-900);
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 16px;
+  border: 2px solid var(--purple-300);
+  background: var(--surface-soft);
+  color: var(--purple-900);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--purple-600);
+  background: #ffffff;
+}
+
+.quickBar,
+.challengeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.statsBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.statPill {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--purple-100);
+  color: var(--purple-800);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.tierGroup {
+  display: inline-flex;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--purple-100);
+  gap: 0.2rem;
+}
+
+.tierBtn {
+  border: none;
+  background: transparent;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--purple-800);
+  cursor: pointer;
+}
+
+.tierBtnActive {
+  background: var(--purple-600);
+  color: #ffffff;
+}
+
+.timerToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--purple-800);
+  cursor: pointer;
+}
+
+.tierCaption {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.missionBox {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: 20px;
+  background: var(--surface-soft);
+  border: 2px solid var(--purple-200);
+}
+
+.missionEyebrow {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--purple-700);
+  margin-bottom: 0.25rem;
+}
+
+.targetRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.targetNumber {
+  font-family: var(--font-mono);
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--purple-900);
+}
+
+.currentStatus {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.decodePrompt {
+  flex: 1;
+  min-width: 240px;
+}
+
+.decodeInputRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.decodeInputRow .input {
+  max-width: 220px;
+}
+
+.feedbackBanner {
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.feedbackCorrect {
+  background: var(--bit-on-bg);
+  color: var(--bit-on-text);
+  border: 2px solid var(--bit-on-border);
+}
+
+.feedbackHint {
+  background: var(--accent-gold-bg);
+  color: #78350f;
+  border: 2px solid var(--accent-gold);
+}
+
+.errorWrap {
+  margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .inputRow {
+    grid-template-columns: 1fr;
+  }
+  .timerToggle {
+    margin-left: 0;
+  }
+}
