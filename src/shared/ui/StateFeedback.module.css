@@ -1,50 +1,64 @@
 .box {
-  padding: 1.25rem 1.5rem;
+  padding: 24px;
   text-align: center;
-  border: 2px solid var(--purple-200);
-  background: var(--surface-card);
+  border: 2px solid #d5dfe7;
+  background: var(--brainy-white);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.art {
+  width: 88px;
+  height: 76px;
 }
 
 .loading {
-  background: var(--surface-soft);
+  background: var(--brainy-sky-soft);
+  border-color: #a9dbed;
 }
 
 .empty {
-  background: var(--surface-soft);
+  background: var(--brainy-cream);
+  border-color: #dfd8c7;
 }
 
 .error {
-  background: #fef2f2;
-  border-color: #fca5a5;
+  background: var(--brainy-coral-soft);
+  border-color: #e69a9b;
 }
 
 .pill {
   display: inline-block;
-  padding: 0.2rem 0.65rem;
+  padding: 4px 12px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  background: var(--purple-100);
-  color: var(--purple-800);
+  background: var(--brainy-white);
+  color: var(--brainy-ink);
+  border: 1.5px solid rgb(25 43 58 / 14%);
 }
 
 .error .pill {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--brainy-white);
+  color: var(--brainy-coral-deep);
+  border-color: #e69a9b;
 }
 
 .title {
-  margin: 0.5rem 0 0.25rem;
-  font-size: 1.1rem;
-  color: var(--purple-900);
+  margin: 4px 0 0;
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: var(--brainy-ink);
 }
 
 .description {
   margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+  max-width: 460px;
+  color: var(--brainy-ink-soft);
+  font-size: 0.98rem;
 }
 
 .action {
-  margin-top: 0.9rem;
+  margin-top: 8px;
 }

@@ -2,72 +2,81 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 8px;
   min-width: 44px;
-  min-height: 46px;
-  padding: 0.55rem 1.2rem;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: var(--radius-button);
   border: 2px solid transparent;
   cursor: pointer;
   font-weight: 800;
   font-size: 1rem;
   line-height: 1.25;
   white-space: nowrap;
-  box-shadow: 0 4px 0 rgba(55, 27, 102, 0.22);
+  box-shadow: var(--shadow-btn);
   transition:
-    transform 140ms ease,
-    box-shadow 140ms ease,
-    background-color 140ms ease,
-    color 140ms ease;
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
   touch-action: manipulation;
 }
 
 .button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 rgba(55, 27, 102, 0.25);
+  box-shadow: 0 5px 0 rgb(25 43 58 / 20%);
 }
 
 .button:active:not(:disabled) {
   transform: translateY(2px);
-  box-shadow: 0 2px 0 rgba(55, 27, 102, 0.2);
+  box-shadow: 0 1px 0 rgb(25 43 58 / 18%);
 }
 
 .button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+  box-shadow: none;
 }
 
 .primary {
-  background: linear-gradient(135deg, var(--purple-600), var(--purple-500));
-  border-color: var(--purple-700);
-  color: var(--text-on-purple);
+  background: var(--brainy-teal-deep);
+  border-color: var(--brainy-teal-dark);
+  color: var(--brainy-white);
+  box-shadow: 0 3px 0 var(--brainy-teal-dark);
 }
 
 .primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--purple-700), var(--purple-600));
+  background: #0c656a;
+  box-shadow: 0 5px 0 var(--brainy-teal-dark);
 }
 
 .secondary {
-  background: var(--surface-tint);
-  border-color: var(--purple-300);
-  color: var(--purple-900);
+  background: var(--brainy-white);
+  border-color: rgb(25 43 58 / 24%);
+  color: var(--brainy-ink);
 }
 
 .secondary:hover:not(:disabled) {
-  background: var(--purple-200);
+  background: var(--brainy-sky-soft);
+  border-color: var(--brainy-teal-deep);
 }
 
 .ghost {
-  background: var(--surface-card);
-  border-color: var(--purple-200);
-  color: var(--purple-700);
+  background: var(--brainy-cream);
+  border-color: rgb(25 43 58 / 16%);
+  color: var(--brainy-ink-soft);
+  box-shadow: none;
 }
 
 .ghost:hover:not(:disabled) {
-  background: var(--purple-100);
+  background: var(--brainy-sand);
+  color: var(--brainy-ink);
+  box-shadow: none;
 }
 
 .success {
-  background: linear-gradient(135deg, #15803d, #22c55e);
-  border-color: #166534;
-  color: #ffffff;
+  background: #23743b;
+  border-color: #185129;
+  color: var(--brainy-white);
+  box-shadow: 0 3px 0 #185129;
 }

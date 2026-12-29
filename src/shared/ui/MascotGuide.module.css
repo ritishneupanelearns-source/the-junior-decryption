@@ -2,37 +2,39 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  padding: 1.25rem 1.5rem;
-  background: linear-gradient(135deg, #ffffff 0%, #f5eeff 100%);
-  border: 2px solid var(--purple-200);
+  padding: 1.15rem 1.4rem;
+  background: linear-gradient(135deg, var(--brainy-white) 0%, #f1f9fc 100%);
+  border: 2px solid #d4e6ef;
+  box-shadow: var(--shadow-soft);
+}
+
+.celebrate {
+  background: linear-gradient(135deg, #fffdf5 0%, var(--brainy-mint) 100%);
+  border-color: #b7d085;
+}
+
+.hint {
+  background: linear-gradient(135deg, #fffdf7 0%, var(--brainy-sand) 100%);
+  border-color: #e6c675;
 }
 
 .avatarWrap {
   flex-shrink: 0;
-  width: 82px;
-  height: 82px;
+  width: 96px;
+  height: 96px;
+  padding: 6px;
   display: grid;
   place-items: center;
-  background: var(--purple-100);
-  border-radius: 24px;
+  background: var(--brainy-white);
+  border: 2px solid rgb(25 43 58 / 10%);
+  border-radius: 22px;
 }
 
-.avatar {
-  width: 72px;
-  height: 72px;
-}
-
-.celebrate {
-  animation: mascotBounce 600ms ease infinite alternate;
-}
-
-@keyframes mascotBounce {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-5px);
-  }
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  max-width: 84px;
+  max-height: 84px;
 }
 
 .bubble {
@@ -41,41 +43,54 @@
 }
 
 .badge {
-  display: inline-block;
-  padding: 0.2rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.65rem;
   margin-bottom: 0.35rem;
   border-radius: 999px;
-  background: var(--purple-100);
-  color: var(--purple-700);
-  font-size: 0.78rem;
+  background: var(--brainy-sky-soft);
+  color: var(--brainy-teal-dark);
+  font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
+}
+
+.celebrate .badge {
+  background: var(--brainy-white);
+  color: var(--brainy-mint-deep);
+}
+
+.hint .badge {
+  background: var(--brainy-white);
+  color: #784805;
 }
 
 .title {
-  margin: 0 0 0.25rem;
-  font-size: 1.2rem;
-  color: var(--purple-900);
+  margin: 0 0 0.2rem;
+  font-size: 1.18rem;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--brainy-ink);
 }
 
 .message {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.96rem;
   line-height: 1.5;
-  color: var(--text-secondary);
+  color: var(--brainy-ink-soft);
 }
 
 .actions {
-  margin-top: 0.85rem;
+  margin-top: 0.8rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .container {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.9rem;
   }
 }

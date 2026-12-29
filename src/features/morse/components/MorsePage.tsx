@@ -57,9 +57,19 @@ export function MorsePage() {
     }
   }
 
+  const instructionArt =
+    state.lastAttemptStatus === 'correct'
+      ? 'brainyThumbsUp'
+      : state.lastAttemptStatus === 'hint' || state.lastAttemptStatus === 'wrong'
+        ? 'studentThink'
+        : 'brainyPinkMic';
+
   return (
     <LessonLayout
       title={MORSE_COPY.pageTitle}
+      eyebrow="Sound & Light Lab"
+      themeBackdrop="bgSandWave"
+      instructionAsset={instructionArt}
       modeAriaLabel="Morse code learning modes"
       modeOptions={MORSE_MODE_OPTIONS}
       activeMode={state.mode}
@@ -104,11 +114,13 @@ export function MorsePage() {
         </>
       }
       controls={
-        <MorseChartDiagram
-          activeChar={activeTraceChar}
-          highlightedNodeIds={highlightedNodeIds}
-          onSelectLetter={handleClickChartLetter}
-        />
+        <div style={{ marginTop: '0.35rem' }}>
+          <MorseChartDiagram
+            activeChar={activeTraceChar}
+            highlightedNodeIds={highlightedNodeIds}
+            onSelectLetter={handleClickChartLetter}
+          />
+        </div>
       }
       moreLabel="History, numbers, type words & speed"
       moreContent={

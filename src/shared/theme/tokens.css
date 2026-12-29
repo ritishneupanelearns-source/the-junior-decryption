@@ -1,54 +1,97 @@
 :root {
-  /* Purple-first kid-friendly palette with WCAG AA accessible contrast */
-  --bg-canvas: #f5f0ff;
-  --bg-canvas-accent: #ede4ff;
-  --surface-card: #ffffff;
-  --surface-soft: #f8f4ff;
-  --surface-tint: #ebe0ff;
-  --surface-monitor: #1b1132;
-  --surface-monitor-bezel: #362260;
+  /* Brainy Game UI Design Guide — core sampled artwork palette */
+  --brainy-cream: #fef8ea;
+  --brainy-sand: #fdebbd;
+  --brainy-stone: #f0ebe8;
+  --brainy-teal: #1ba2a8;
+  --brainy-teal-deep: #0e7378; /* >= 5.3:1 with white text */
+  --brainy-teal-dark: #0a585c;
+  --brainy-sky: #7ccce5;
+  --brainy-sky-soft: #e2f5fc;
+  --brainy-mint: #e5efbd;
+  --brainy-mint-deep: #4e6b1d;
+  --brainy-coral: #ef6062;
+  --brainy-coral-deep: #b83235; /* >= 5.4:1 with white text */
+  --brainy-coral-soft: #fdecec;
+  --brainy-purple: #8e6bab;
+  --brainy-purple-deep: #5e3c7f; /* >= 7.1:1 with white text */
+  --brainy-purple-soft: #f2ecf8;
+  --brainy-sage: #cbdbaa;
+  --brainy-ink: #192b3a; /* primary dark text & outlines */
+  --brainy-ink-soft: #3a4f61; /* secondary dark text (> 7.5:1 on white) */
+  --brainy-ink-muted: #516575; /* subtle helper text (> 5.6:1 on white) */
+  --brainy-white: #ffffff;
 
-  --purple-900: #231142;
-  --purple-800: #371b66;
-  --purple-700: #4f2791;
-  --purple-600: #6b35c4;
-  --purple-500: #7c3aed;
-  --purple-300: #c4a6fa;
-  --purple-200: #dfd0fe;
-  --purple-100: #f1e9ff;
+  /* 8 px base spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
 
-  --text-primary: #21103d;
-  --text-secondary: #3f2d63;
-  --text-muted: #52427a;
+  /* Guide radii & restrained elevation */
+  --radius-card: 20px;
+  --radius-button: 999px;
+  --radius-input: 14px;
+  --shadow-card: 0 4px 12px rgb(25 43 58 / 12%);
+  --shadow-soft: 0 2px 8px rgb(25 43 58 / 8%);
+  --shadow-hover: 0 10px 24px rgb(25 43 58 / 14%);
+  --shadow-btn: 0 3px 0 rgb(25 43 58 / 18%);
+  --border-card: 2px solid #d5dfe7;
+  --border-outline: 2px solid rgb(25 43 58 / 16%);
+
+  /* Semantic aliases — mapped cleanly so every existing feature harmonizes instantly */
+  --bg-canvas: var(--brainy-cream);
+  --bg-canvas-accent: #f4eedf;
+  --surface-card: var(--brainy-white);
+  --surface-soft: #f9f6ef;
+  --surface-tint: var(--brainy-purple-soft);
+  --surface-monitor: #14222f;
+  --surface-monitor-bezel: #1f3649;
+
+  /* Brand accents (teal primary action + purple secondary identity) */
+  --purple-900: var(--brainy-ink);
+  --purple-800: #2b3f52;
+  --purple-700: var(--brainy-purple-deep);
+  --purple-600: var(--brainy-teal-deep);
+  --purple-500: var(--brainy-teal);
+  --purple-400: #9f81bc;
+  --purple-300: #c6b6d8;
+  --purple-200: #d8e2e8;
+  --purple-100: var(--brainy-sky-soft);
+
+  --text-primary: var(--brainy-ink);
+  --text-secondary: var(--brainy-ink-soft);
+  --text-muted: var(--brainy-ink-muted);
   --text-on-purple: #ffffff;
 
-  /* Switch states: neutral grey OFF (0) vs accessible green ON (1) */
-  --bit-off-bg: #eef2f6;
-  --bit-off-border: #64748b;
-  --bit-off-light: #94a3b8;
-  --bit-off-text: #1e293b;
+  /* Switch states: calm neutral slate OFF (0) vs crisp mint-green ON (1) */
+  --bit-off-bg: #f1f4f6;
+  --bit-off-border: #6d7f8e;
+  --bit-off-light: #90a1ae;
+  --bit-off-text: #223544;
 
-  --bit-on-bg: #dcfce7;
-  --bit-on-border: #15803d;
-  --bit-on-light: #16a34a;
-  --bit-on-text: #14532d;
+  --bit-on-bg: #e7f6dc;
+  --bit-on-border: #2a7a3e;
+  --bit-on-light: #22a34a;
+  --bit-on-text: #164823;
 
   /* Feedback accents */
-  --accent-gold: #f59e0b;
-  --accent-gold-bg: #fef3c7;
-  --accent-teal: #0d9488;
-  --accent-cyan: #22d3ee;
+  --accent-gold: #d9820b;
+  --accent-gold-bg: #fff4d6;
+  --accent-teal: var(--brainy-teal-deep);
+  --accent-cyan: #72e4f0;
 
+  /* Rounded approachable typography */
   --font-sans:
-    'SF Pro Rounded', 'Nunito', 'Quicksand', ui-rounded, system-ui, -apple-system,
+    'Nunito', 'SF Pro Rounded', 'Quicksand', ui-rounded, system-ui, -apple-system,
     sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --shadow-soft: 0 10px 26px rgba(55, 27, 102, 0.12);
-  --shadow-card: 0 14px 34px rgba(55, 27, 102, 0.14);
-  --shadow-btn: 0 6px 0 rgba(55, 27, 102, 0.28);
-
-  --focus-ring: 0 0 0 4px rgba(107, 53, 196, 0.5);
+  --focus-ring: 0 0 0 3px var(--brainy-white), 0 0 0 6px var(--brainy-teal-deep);
 }
 
 *,
@@ -63,18 +106,72 @@ body {
   padding: 0;
   min-height: 100%;
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--text-primary);
-  background:
-    radial-gradient(circle at 12% 10%, rgba(131, 71, 229, 0.14), transparent 40%),
-    radial-gradient(circle at 88% 18%, rgba(196, 166, 250, 0.3), transparent 42%),
-    linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-canvas-accent) 100%);
+  color: var(--brainy-ink);
+  background: linear-gradient(180deg, #e8f7fb 0%, var(--brainy-cream) 48%, #f8f2e4 100%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
+html[data-fp-surface='dark'] body {
+  background:
+    radial-gradient(ellipse at 18% 10%, rgba(200, 67, 39, 0.14), transparent 44%),
+    radial-gradient(ellipse at 82% 22%, rgba(15, 118, 110, 0.12), transparent 42%),
+    linear-gradient(180deg, #101724 0%, #151d2e 100%);
+  background-attachment: fixed;
+}
+
+/* Guide 4/8/12-column responsive grid helpers */
+.brainy-container {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
+.brainy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 480px) {
+  .brainy-container {
+    width: min(100% - 40px, 1200px);
+  }
+}
+
+@media (min-width: 601px) {
+  .brainy-container {
+    width: min(100% - 48px, 1200px);
+  }
+  .brainy-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (min-width: 840px) {
+  .brainy-container {
+    width: min(100% - 64px, 1200px);
+  }
+}
+
+@media (min-width: 1025px) {
+  .brainy-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.jd-app-layer {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -90,5 +187,6 @@ input {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

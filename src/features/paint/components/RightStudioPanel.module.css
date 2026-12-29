@@ -1,0 +1,568 @@
+.panel {
+  width: 312px;
+  flex-shrink: 0;
+  background: var(--surface-card);
+  border-left: 2px solid var(--purple-200);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  z-index: 6;
+}
+
+.tabBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 8px 6px;
+  border-bottom: 2px solid var(--purple-100);
+  background: var(--surface-soft);
+  flex-shrink: 0;
+}
+
+.tabList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tabBtn {
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--purple-200);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tabBtnActive {
+  background: var(--purple-600);
+  border-color: var(--purple-900);
+  color: #ffffff;
+}
+
+.tabBadge {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.14);
+  font-size: 0.64rem;
+  font-weight: 900;
+}
+
+.tabBtnActive .tabBadge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.collapseBtn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--purple-200);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tabScrollArea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 10px 88px;
+}
+
+.tabBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardSection {
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 2px solid var(--purple-200);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.miniHint {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.editToolGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.editToolBtn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 2px solid var(--purple-100);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.56rem;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.editToolBtnActive {
+  background: var(--purple-600);
+  border-color: var(--purple-900);
+  color: #ffffff;
+}
+
+.editToolBtnSecondary {
+  border-color: #0891b2;
+  background: #cffafe;
+  color: #082f49;
+}
+
+.actionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.layerActionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.actionBtn {
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--purple-200);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.actionBtn:hover:not(:disabled) {
+  background: var(--purple-100);
+  border-color: var(--purple-400);
+}
+
+.actionBtn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.dangerBtn {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.quickLinkBtn {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--purple-600);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.emptyCard {
+  padding: 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px dashed var(--purple-300);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emptyNote {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.propStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.objIdentityRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.objIdentityFields {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.typeChip {
+  font-size: 0.64rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--purple-700);
+}
+
+.textInput,
+.numInput,
+.textArea {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--purple-200);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fieldRow,
+.numField,
+.colorField {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.slider {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--purple-600);
+}
+
+.styleControlsBox,
+.typeSpecificBox {
+  padding-top: 8px;
+  border-top: 1px solid var(--purple-200);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inlineColors {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fillInlinePair {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.panelColorInput {
+  width: 48px;
+  height: 44px;
+  padding: 2px;
+  border: 2px solid var(--purple-200);
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.clearFillBtn {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--purple-200);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.chipBtnRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.choiceChip {
+  min-height: 44px;
+  padding: 4px;
+  border: 1.5px solid var(--purple-200);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.66rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.choiceChipActive {
+  background: var(--purple-600);
+  border-color: var(--purple-900);
+  color: #ffffff;
+}
+
+.checkboxRow {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.checkboxInput {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--purple-600);
+}
+
+.stickerMiniGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.stickerMiniBtn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1.5px solid var(--purple-200);
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.primaryWideBtn {
+  min-height: 44px;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 12px;
+  background: var(--purple-600);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Layers Tab */
+.layerLegend {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.layerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.layerItem {
+  padding: 6px;
+  border-radius: 14px;
+  border: 2px solid var(--purple-100);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.layerItemSelected {
+  border-color: var(--purple-600);
+  background: #f5f0ff;
+}
+
+.layerMainRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.checkPillBtn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1.5px solid var(--purple-200);
+  border-radius: 11px;
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkPillActive {
+  background: var(--purple-600);
+  border-color: var(--purple-900);
+  color: #ffffff;
+}
+
+.layerSelectBtn {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.layerMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layerName {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.layerSub {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.layerIconBtn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1.5px solid var(--purple-200);
+  border-radius: 11px;
+  background: var(--surface-soft);
+  color: var(--purple-800);
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.groupChildList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.childLayerRow {
+  display: flex;
+}
+
+.childLayerBtn {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--purple-200);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.childLayerActive {
+  background: var(--purple-100);
+  border-color: var(--purple-600);
+}
+
+.childLayerType {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 296px;
+    max-width: 100%;
+    box-shadow: var(--shadow-card);
+  }
+}

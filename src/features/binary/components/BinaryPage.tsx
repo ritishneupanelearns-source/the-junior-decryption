@@ -53,9 +53,19 @@ export function BinaryPage() {
     }
   }
 
+  const instructionArt =
+    state.lastAttemptStatus === 'correct'
+      ? 'brainyThumbsUp'
+      : state.lastAttemptStatus === 'hint' || state.lastAttemptStatus === 'wrong-guess'
+        ? 'studentThink'
+        : 'brainyPoint';
+
   return (
     <LessonLayout
       title={BINARY_COPY.pageTitle}
+      eyebrow="Number & Switch Lab"
+      themeBackdrop="bgCreamCoral"
+      instructionAsset={instructionArt}
       modeAriaLabel="Binary learning modes"
       modeOptions={BINARY_MODE_OPTIONS}
       activeMode={state.mode}

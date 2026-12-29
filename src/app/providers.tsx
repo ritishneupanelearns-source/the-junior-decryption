@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
-import { AppErrorBoundary } from '../shared';
+import { AmbientBackdrop, AppErrorBoundary, BackdropProvider } from '../shared';
 import { store, type AppStore } from './store';
 
 interface AppProvidersProps {
@@ -13,7 +13,12 @@ export function AppProviders({ children, customStore = store }: AppProvidersProp
   return (
     <Provider store={customStore}>
       <AppErrorBoundary>
-        <BrowserRouter>{children}</BrowserRouter>
+        <BackdropProvider>
+          <AmbientBackdrop />
+          <div className="jd-app-layer">
+            <BrowserRouter>{children}</BrowserRouter>
+          </div>
+        </BackdropProvider>
       </AppErrorBoundary>
     </Provider>
   );

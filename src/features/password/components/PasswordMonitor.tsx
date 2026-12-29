@@ -1,3 +1,4 @@
+import { useBackdropFocus } from '../../../shared';
 import type { PasswordMode } from '../logic/passwordChallenges';
 import { PASSWORD_COPY } from '../logic/passwordCopy';
 import type { PasswordAnalysis, StrengthLevel } from '../logic/passwordStrength';
@@ -48,6 +49,16 @@ export function PasswordMonitor({
   isMastered,
 }: PasswordMonitorProps) {
   const levelVisual = LEVEL_STYLES[analysis.level];
+  const isStrong = analysis.level === 'strong' || analysis.level === 'unbreakable';
+  const focusRef = useBackdropFocus<HTMLDivElement>(
+    isStrong || (mode === 'make' && analysis.length > 0),
+    {
+      color: isStrong ? '#10b981' : '#7c3aed',
+      strength: isStrong ? 0.62 : 0.4,
+      radius: 190,
+      priority: 2,
+    },
+  );
   const ingredientItems = [
     { id: 'len', label: '12+ chars', met: analysis.ingredients.hasMinLength },
     { id: 'lower', label: 'a-z lower', met: analysis.ingredients.hasLower },
@@ -59,7 +70,7 @@ export function PasswordMonitor({
   return (
     <section className={styles.monitorUnit} aria-label="Password strength monitor">
       <div className="squircle-shadow-wrap">
-        <div className={`squircle-card ${styles.monitorBezel}`}>
+        <div ref={focusRef} className={`squircle-card ${styles.monitorBezel}`}>
           <div className={styles.topBar}>
             <span className={styles.bezelLabel}>Hacker Crack Clock</span>
             <span className={styles.safetyPill}>{PASSWORD_COPY.safetyNote}</span>

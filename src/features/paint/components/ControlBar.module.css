@@ -1,0 +1,258 @@
+.rod {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgb(25 43 58 / 95%);
+  color: #ffffff;
+  border: 2px solid rgb(124 204 229 / 45%);
+  box-shadow: 0 12px 28px rgb(25 43 58 / 28%);
+  backdrop-filter: blur(10px);
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.rod::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontal {
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.vertical {
+  flex-direction: column;
+  border-radius: 32px;
+  padding: 10px 6px;
+}
+
+.dragging {
+  cursor: grabbing;
+  box-shadow: 0 20px 44px rgba(33, 16, 61, 0.48);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.vertical .group {
+  flex-direction: column;
+}
+
+.divider {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.vertical .divider {
+  width: 28px;
+  height: 1px;
+}
+
+.gripBtn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #dfd0fe;
+  cursor: grab;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.gripBtn:active {
+  cursor: grabbing;
+}
+
+.gripDots {
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.ctrlBtn,
+.iconBtn,
+.zoomReadout,
+.playBtn,
+.dangerBtn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 6px;
+}
+
+.btnCaption {
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.ctrlBtn:hover:not(:disabled),
+.iconBtn:hover:not(:disabled),
+.zoomReadout:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ctrlBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.activeBtn {
+  background: var(--brainy-teal-deep);
+  border-color: var(--brainy-sky);
+  color: #ffffff;
+}
+
+.playBtn {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.playBtn:hover {
+  background: #15803d;
+}
+
+.dangerBtn {
+  background: rgba(239, 68, 68, 0.26);
+  border-color: rgba(252, 165, 165, 0.5);
+}
+
+.zoomReadout {
+  min-width: 48px;
+  font-family: var(--font-mono);
+}
+
+.colorWellBtn {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.colorWellBtn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.colorWellInput {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px 10px 15px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.colorWellInput::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.colorWellInput::-webkit-color-swatch {
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+}
+
+.colorWellCaption {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.noFillLine {
+  position: absolute;
+  top: 15px;
+  left: 11px;
+  width: 22px;
+  height: 2.5px;
+  background: #ef4444;
+  transform: rotate(-40deg);
+  pointer-events: none;
+}
+
+.rodCollapsed {
+  padding: 4px 8px;
+}
+
+.activeToolPreview {
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.55), rgba(6, 182, 212, 0.45));
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.previewLabel {
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .horizontal {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 26px;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+
+  .horizontal .divider {
+    display: none;
+  }
+}

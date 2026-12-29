@@ -41,17 +41,17 @@
 
 .bigDotBtn,
 .bigDashBtn {
-  border: 2px solid var(--purple-500);
-  background: linear-gradient(180deg, #ffffff 0%, #ede4ff 100%);
-  color: var(--purple-900);
-  box-shadow: 0 4px 0 rgba(79, 39, 145, 0.25);
+  border: 2px solid var(--brainy-teal-deep);
+  background: linear-gradient(180deg, #ffffff 0%, var(--brainy-sky-soft) 100%);
+  color: var(--brainy-ink);
+  box-shadow: 0 4px 0 rgb(25 43 58 / 18%);
 }
 
 .bigPlayBtn {
-  border: 2px solid var(--purple-700);
-  background: linear-gradient(135deg, var(--purple-600), var(--purple-500));
+  border: 2px solid var(--brainy-teal-dark);
+  background: var(--brainy-teal-deep);
   color: #ffffff;
-  box-shadow: 0 4px 0 rgba(55, 27, 102, 0.35);
+  box-shadow: 0 4px 0 var(--brainy-teal-dark);
 }
 
 .bigDotBtn:active:not(:disabled),
@@ -70,14 +70,14 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--purple-700);
+  background: var(--brainy-ink);
 }
 
 .dashGlyph {
   width: 48px;
   height: 15px;
   border-radius: 999px;
-  background: var(--purple-700);
+  background: var(--brainy-ink);
 }
 
 .playGlyph {

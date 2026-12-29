@@ -1,0 +1,255 @@
+.drawer {
+  flex-shrink: 0;
+  max-height: 320px;
+  background: var(--surface-card);
+  border-top: 2px solid var(--purple-300);
+  padding: 8px 14px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.headerLeft,
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawerTitle {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.durationPill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--purple-100);
+  color: var(--purple-700);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.onionBtn,
+.onionSelect,
+.playMiniBtn,
+.closeMiniBtn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--purple-200);
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.onionBtnActive {
+  background: var(--purple-600);
+  border-color: var(--purple-900);
+  color: #ffffff;
+}
+
+.scrubberRow,
+.rulerRow,
+.trackRow {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.scrubberRange {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+.playheadNeedle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ef4444;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.playMiniBtn {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.playMiniBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.closeMiniBtn {
+  background: var(--surface-soft);
+  color: var(--text-primary);
+}
+
+.emptyTimelineNote {
+  margin: 4px 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.trackBoard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+.rulerRow,
+.trackRow {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.labelCol {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.rulerLane {
+  position: relative;
+  height: 20px;
+  border-bottom: 1px solid var(--purple-200);
+  padding-right: 18px;
+}
+
+.tickMark {
+  position: absolute;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  transform: translateX(-50%);
+}
+
+.tickMarkFirst {
+  transform: translateX(0);
+}
+
+.tickMarkLast {
+  transform: translateX(-100%);
+}
+
+.trackList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trackLabelBtn {
+  min-height: 44px;
+  padding: 2px 6px;
+  border: 1px solid var(--purple-100);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.stepNum {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: var(--purple-700);
+  flex-shrink: 0;
+}
+
+.trackName {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackLane {
+  position: relative;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.06);
+  border: 1px dashed rgba(124, 58, 237, 0.22);
+  overflow: hidden;
+}
+
+.timelineBar {
+  position: absolute;
+  top: 2px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.barOnClick {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.barWithPrev {
+  background: linear-gradient(90deg, #6d28d9, #a855f7);
+}
+
+.barAfterPrev {
+  background: linear-gradient(90deg, #059669, #10b981);
+}
+
+.timelineBarPlaying {
+  box-shadow: 0 0 0 3px #fde68a;
+}
+
+.barLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .rulerRow,
+  .trackRow {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+}

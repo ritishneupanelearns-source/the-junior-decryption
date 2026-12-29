@@ -1,7 +1,14 @@
 import { featureFlags, type FeatureFlagKey } from './featureFlags';
 
 export type ModuleIconId =
-  'binary' | 'morse' | 'password-labs' | 'clock-compass' | 'logic-gates' | 'typing';
+  | 'binary'
+  | 'morse'
+  | 'password-labs'
+  | 'clock-compass'
+  | 'logic-gates'
+  | 'typing'
+  | 'paint-studio'
+  | 'pomodoro-timer';
 
 export interface LearningModuleMeta {
   id: FeatureFlagKey;
@@ -77,6 +84,26 @@ export const MODULE_REGISTRY: readonly LearningModuleMeta[] = [
     icon: 'typing',
     badgeText: 'Planned',
     enabled: featureFlags.typing,
+  },
+  {
+    id: 'paintStudio',
+    title: 'Simple Paint Panel',
+    tagline: 'Draw vector shapes, group them, and animate anything!',
+    whyItMatters: 'Tell stories with motion paths, layering, and timelines.',
+    route: '/paint-studio',
+    icon: 'paint-studio',
+    badgeText: 'Draw & Animate',
+    enabled: featureFlags.paintStudio,
+  },
+  {
+    id: 'pomodoroTimer',
+    title: 'Pomodoro Timer',
+    tagline: 'Focus sprints, automatic breaks & gentle chimes!',
+    whyItMatters: 'Build steady study habits with timed sprints and planned rest.',
+    route: '/pomodoro-timer',
+    icon: 'pomodoro-timer',
+    badgeText: 'Focus & Breaks',
+    enabled: featureFlags.pomodoroTimer,
   },
 ];
 

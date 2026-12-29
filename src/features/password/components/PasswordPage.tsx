@@ -46,9 +46,19 @@ export function PasswordPage() {
     }
   }
 
+  const instructionArt =
+    state.lastAttemptStatus === 'correct'
+      ? 'brainyThumbsUp'
+      : state.lastAttemptStatus === 'hint' || state.lastAttemptStatus === 'wrong'
+        ? 'studentThink'
+        : 'brainySafety';
+
   return (
     <LessonLayout
       title={PASSWORD_COPY.pageTitle}
+      eyebrow="Online Safety Lab"
+      themeBackdrop="bgStoneMint"
+      instructionAsset={instructionArt}
       modeAriaLabel="Password Labs learning modes"
       modeOptions={PASSWORD_MODE_OPTIONS}
       activeMode={state.mode}

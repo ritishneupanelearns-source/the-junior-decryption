@@ -20,6 +20,18 @@ describe('HomePage', () => {
       'href',
       '/morse',
     );
+    expect(screen.getByRole('link', { name: /simple paint panel/i })).toHaveAttribute(
+      'href',
+      '/paint-studio',
+    );
+    expect(screen.getByRole('link', { name: /simple paint panel/i })).toHaveAttribute(
+      'href',
+      '/paint-studio',
+    );
+    expect(screen.getByRole('link', { name: /pomodoro timer/i })).toHaveAttribute(
+      'href',
+      '/pomodoro-timer',
+    );
     // Unfinished modules remain hidden behind feature flags per Rules.md
     expect(screen.queryByRole('link', { name: /logic gates/i })).not.toBeInTheDocument();
   });

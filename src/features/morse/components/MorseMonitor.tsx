@@ -1,3 +1,4 @@
+import { useBackdropFocus } from '../../../shared';
 import { formatMorseSymbols, type MorseToken } from '../logic/morseCode';
 import type { MorseMode } from '../logic/morseChallenges';
 import type { MorseAttemptStatus } from '../slice/morseSlice';
@@ -29,10 +30,19 @@ export function MorseMonitor({
 }: MorseMonitorProps) {
   const hideDecodedLetters = mode === 'decode' && attemptStatus !== 'correct';
   const showClickableTokens = mode === 'explore' || attemptStatus === 'correct';
+  const focusRef = useBackdropFocus<HTMLDivElement>(
+    isPlaying || attemptStatus === 'correct',
+    {
+      color: attemptStatus === 'correct' ? '#16a34a' : '#eab308',
+      strength: isPlaying ? 0.65 : 0.55,
+      radius: 170,
+      priority: 2,
+    },
+  );
 
   return (
     <section className={styles.monitorUnit} aria-label="Your message">
-      <div className={`squircle-card ${styles.monitorBezel}`}>
+      <div ref={focusRef} className={`squircle-card ${styles.monitorBezel}`}>
         <div className={styles.monitorTopBar}>
           <span className={styles.heading}>Your message</span>
           <div className={styles.lampWrap}>

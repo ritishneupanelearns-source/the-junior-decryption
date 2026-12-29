@@ -12,9 +12,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem 1.25rem;
-  padding: 0.75rem 1rem;
+  padding: 0.85rem 1.25rem;
   border-radius: 18px;
-  background: linear-gradient(135deg, var(--surface-monitor-bezel), var(--purple-900));
+  background: linear-gradient(135deg, #1f3649 0%, var(--brainy-ink) 100%);
+  border: 2px solid var(--brainy-ink);
   color: #ffffff;
 }
 
@@ -69,24 +70,24 @@
 
 .arrowLine {
   flex: 1;
-  height: 4px;
+  height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--purple-600), var(--purple-300));
+  background: linear-gradient(90deg, var(--purple-300), transparent);
 }
 
 .arrowLabel {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--purple-800);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
 .arrowDot {
-  width: 11px;
-  height: 11px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   flex-shrink: 0;
-  background: var(--purple-600);
+  background: var(--purple-300);
 }
 
 .grid {
@@ -121,11 +122,12 @@
 }
 
 .startBadge {
-  padding: 0.12rem 0.5rem;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: var(--accent-gold);
-  color: #21103d;
-  font-size: 0.78rem;
+  background: var(--brainy-sand);
+  border: 1.5px solid #d99f26;
+  color: var(--brainy-ink);
+  font-size: 0.76rem;
   font-weight: 900;
 }
 
@@ -185,7 +187,7 @@
 
 .ledOn {
   background: var(--bit-on-light);
-  box-shadow: 0 0 10px rgba(22, 163, 74, 0.8);
+  box-shadow: 0 0 8px rgba(34, 163, 74, 0.55);
 }
 
 .toggleTrack {
@@ -225,9 +227,14 @@
 }
 
 .stateLabel {
-  font-size: 0.78rem;
-  font-weight: 900;
+  font-size: 0.74rem;
+  font-weight: 800;
   letter-spacing: 0.04em;
+  opacity: 0.92;
+}
+
+.switchOff .stateLabel {
+  opacity: 0.52;
 }
 
 .placeValue {

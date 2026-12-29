@@ -1,0 +1,369 @@
+@keyframes pulseAura {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.circleOnlyWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px 4px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.compactWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+.compactPrimaryBtn {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 3px solid var(--ring-accent, var(--brainy-teal));
+  background: radial-gradient(circle at 30% 25%, #0e7378 0%, #192b3a 82%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgb(25 43 58 / 28%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.compactSecondaryBtn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid #06b6d4;
+  background: radial-gradient(circle at 30% 25%, #0e7490 0%, #1e1b4b 82%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(6, 182, 212, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.compactSelected {
+  box-shadow:
+    0 0 0 3px #fbbf24,
+    0 4px 16px rgba(251, 191, 36, 0.55);
+}
+
+.slotTagCompactL,
+.slotTagCompactR {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  font-size: 0.54rem;
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 999px;
+  line-height: 1.1;
+}
+
+.slotTagCompactL {
+  background: #fde68a;
+  color: #21103d;
+}
+
+.slotTagCompactR {
+  background: #67e8f9;
+  color: #082f49;
+}
+
+.wheelStage {
+  position: relative;
+  width: 150px;
+  height: 122px;
+}
+
+.primaryOrbit {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  top: 6px;
+  left: 4px;
+}
+
+.primaryAura {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 20deg,
+    #a855f7,
+    #ec4899,
+    #f59e0b,
+    #22d3ee,
+    #8b5cf6,
+    #a855f7
+  );
+  filter: blur(7px);
+  opacity: 0.78;
+  pointer-events: none;
+  animation: pulseAura 3.4s ease-in-out infinite;
+}
+
+.primaryRing {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  padding: 4px;
+  background: conic-gradient(
+    from 0deg,
+    #c084fc,
+    #f472b6,
+    #fbbf24,
+    #38bdf8,
+    #7c3aed,
+    #c084fc
+  );
+  box-shadow:
+    0 0 0 2px var(--ring-accent, #7c3aed),
+    inset 0 0 10px rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbitSelected .primaryRing,
+.orbitSelected .secondaryBtn {
+  box-shadow:
+    0 0 0 3px #fde68a,
+    0 0 20px rgba(251, 191, 36, 0.65);
+}
+
+.primaryCenterBtn {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, #5b2bb0 0%, #2a1252 72%, #1a0b38 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-bottom: 16px;
+  cursor: pointer;
+}
+
+.bigIconWrap {
+  display: inline-flex;
+  transform: scale(1.15);
+}
+
+.wheelToolLabel {
+  font-size: 0.62rem;
+  font-weight: 900;
+  color: #f3e8ff;
+  max-width: 66px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slotTagLeft,
+.slotTagRight {
+  position: absolute;
+  font-size: 0.56rem;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.slotTagLeft {
+  top: 4px;
+  left: 6px;
+  background: #fde68a;
+  color: #21103d;
+}
+
+/* Outer-ring bump containing Outline / Ink Color Picker */
+.outlineBump {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  padding: 0;
+  background: radial-gradient(circle at center, #3b1972 48%, #c084fc 100%);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 0 0 2px #f5f3ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+}
+
+/* Central-area bump containing Fill Color Picker */
+.centerFillBump {
+  position: absolute;
+  bottom: -10px;
+  left: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  padding: 0;
+  background: radial-gradient(circle at center, #2b1256 48%, #38bdf8 100%);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 0 0 2px #e0f2fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.bumpColorInput {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  padding: 9px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bumpColorInput::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.bumpColorInput::-webkit-color-swatch {
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+}
+
+.bumpMiniTag {
+  position: absolute;
+  bottom: -5px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #21103d;
+  color: #ffffff;
+  font-size: 0.5rem;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.noFillSlash {
+  position: absolute;
+  inset: 10px;
+  border-top: 3px solid #ef4444;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  pointer-events: none;
+}
+
+/* Small Secondary Circle (Right Click) */
+.secondaryOrbit {
+  position: absolute;
+  right: 2px;
+  bottom: 8px;
+  width: 56px;
+  height: 56px;
+  z-index: 2;
+}
+
+.secondaryAura {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  background: conic-gradient(from 90deg, #06b6d4, #6366f1, #ec4899, #22d3ee);
+  filter: blur(6px);
+  opacity: 0.72;
+  pointer-events: none;
+  animation: pulseAura 4s ease-in-out infinite reverse;
+}
+
+.secondaryBtn {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid #67e8f9;
+  background: radial-gradient(circle at 30% 25%, #0e7490 0%, #1e1b4b 82%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.slotTagRight {
+  top: -2px;
+  right: -2px;
+  background: #67e8f9;
+  color: #082f49;
+}
+
+.slotSummary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.slotPill {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--purple-100);
+  color: var(--purple-800);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.slotPillActive {
+  background: #fde68a;
+  color: #21103d;
+}
+
+.slotPillActiveSecondary {
+  background: #cffafe;
+  color: #082f49;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryAura,
+  .secondaryAura {
+    animation: none;
+  }
+}

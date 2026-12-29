@@ -1,0 +1,170 @@
+{
+  "brainy-wave": {
+    "src": "/assets/brainy/brainy-wave.webp",
+    "width": 493,
+    "height": 760,
+    "sourceMaster": "Brainy-M.png",
+    "sizeKB": 73.2
+  },
+  "brainy-thumbs-up": {
+    "src": "/assets/brainy/brainy-thumbs-up.webp",
+    "width": 368,
+    "height": 560,
+    "sourceMaster": "brainy b png cm.png",
+    "sizeKB": 43.7
+  },
+  "brainy-point": {
+    "src": "/assets/brainy/brainy-point.webp",
+    "width": 560,
+    "height": 507,
+    "sourceMaster": "blue pointing cm.png",
+    "sizeKB": 50.5
+  },
+  "brainy-pink-idea": {
+    "src": "/assets/brainy/brainy-pink-idea.webp",
+    "width": 432,
+    "height": 560,
+    "sourceMaster": "pink brainy cm.png",
+    "sizeKB": 57.0
+  },
+  "brainy-pink-mic": {
+    "src": "/assets/brainy/brainy-pink-mic.webp",
+    "width": 560,
+    "height": 380,
+    "sourceMaster": "message and mic cm.png",
+    "sizeKB": 41.6
+  },
+  "brainy-safety": {
+    "src": "/assets/brainy/brainy-safety.webp",
+    "width": 600,
+    "height": 385,
+    "sourceMaster": "p n b cm.png",
+    "sizeKB": 77.7
+  },
+  "student-think": {
+    "src": "/assets/brainy/student-think.webp",
+    "width": 520,
+    "height": 438,
+    "sourceMaster": "anjali cartoon think cm.png",
+    "sizeKB": 55.9
+  },
+  "student-idea": {
+    "src": "/assets/brainy/student-idea.webp",
+    "width": 520,
+    "height": 423,
+    "sourceMaster": "anjali idea cm.png",
+    "sizeKB": 50.9
+  },
+  "student-code": {
+    "src": "/assets/brainy/student-code.webp",
+    "width": 520,
+    "height": 431,
+    "sourceMaster": "pratik vs code cm.png",
+    "sizeKB": 52.6
+  },
+  "prof-robot": {
+    "src": "/assets/brainy/prof-robot.webp",
+    "width": 201,
+    "height": 460,
+    "sourceMaster": "prof cm.png",
+    "sizeKB": 26.2
+  },
+  "prop-switch": {
+    "src": "/assets/brainy/prop-switch.webp",
+    "width": 560,
+    "height": 524,
+    "sourceMaster": "switch cm.png",
+    "sizeKB": 35.4
+  },
+  "prop-paint-cup": {
+    "src": "/assets/brainy/prop-paint-cup.webp",
+    "width": 560,
+    "height": 426,
+    "sourceMaster": "blue cup cm.png",
+    "sizeKB": 37.4
+  },
+  "prop-bell": {
+    "src": "/assets/brainy/prop-bell.webp",
+    "width": 520,
+    "height": 404,
+    "sourceMaster": "bell cm.png",
+    "sizeKB": 34.8
+  },
+  "prop-tea": {
+    "src": "/assets/brainy/prop-tea.webp",
+    "width": 460,
+    "height": 421,
+    "sourceMaster": "tea cm.png",
+    "sizeKB": 30.3
+  },
+  "prop-trophy": {
+    "src": "/assets/brainy/prop-trophy.webp",
+    "width": 480,
+    "height": 472,
+    "sourceMaster": "trophy cm.png",
+    "sizeKB": 35.4
+  },
+  "prop-star": {
+    "src": "/assets/brainy/prop-star.webp",
+    "width": 183,
+    "height": 240,
+    "sourceMaster": "ystar cm.png",
+    "sizeKB": 7.2
+  },
+  "prop-sparkles": {
+    "src": "/assets/brainy/prop-sparkles.webp",
+    "width": 240,
+    "height": 240,
+    "sourceMaster": "green stars cm.png",
+    "sizeKB": 10.3
+  },
+  "prop-gears": {
+    "src": "/assets/brainy/prop-gears.webp",
+    "width": 220,
+    "height": 161,
+    "sourceMaster": "gear cm.png",
+    "sizeKB": 10.4
+  },
+  "prop-horizon": {
+    "src": "/assets/brainy/prop-horizon.webp",
+    "width": 1600,
+    "height": 298,
+    "sourceMaster": "flower cm.png",
+    "sizeKB": 30.2
+  },
+  "prop-books": {
+    "src": "/assets/brainy/prop-books.webp",
+    "width": 360,
+    "height": 355,
+    "sourceMaster": "books cm_1.png",
+    "sizeKB": 15.2
+  },
+  "bg-cream-wave": {
+    "src": "/assets/brainy/bg-cream-wave.webp",
+    "width": 1600,
+    "height": 905,
+    "sourceMaster": "Artboard 1 copy.png",
+    "sizeKB": 8.2
+  },
+  "bg-cream-coral": {
+    "src": "/assets/brainy/bg-cream-coral.webp",
+    "width": 1600,
+    "height": 900,
+    "sourceMaster": "Artboard 1 copy 2.png",
+    "sizeKB": 6.8
+  },
+  "bg-sand-wave": {
+    "src": "/assets/brainy/bg-sand-wave.webp",
+    "width": 1600,
+    "height": 905,
+    "sourceMaster": "Artboard 1 copy 3.png",
+    "sizeKB": 8.2
+  },
+  "bg-stone-mint": {
+    "src": "/assets/brainy/bg-stone-mint.webp",
+    "width": 1600,
+    "height": 904,
+    "sourceMaster": "Artboard 1.png",
+    "sizeKB": 5.4
+  }
+}

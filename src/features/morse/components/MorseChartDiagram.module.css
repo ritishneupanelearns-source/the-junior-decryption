@@ -77,7 +77,7 @@
 }
 
 .edge {
-  stroke: var(--purple-300);
+  stroke: #9ab9c9;
   stroke-width: 3.5;
   stroke-linecap: round;
 }
@@ -89,7 +89,7 @@
 }
 
 .junction {
-  fill: var(--purple-700);
+  fill: var(--brainy-teal-deep);
 }
 
 .junctionActive {
@@ -98,7 +98,7 @@
 
 .startStar {
   fill: #fde047;
-  stroke: var(--purple-900);
+  stroke: var(--brainy-ink);
   stroke-width: 3;
 }
 
@@ -123,16 +123,16 @@
 }
 
 .nodeShape {
-  fill: var(--purple-200);
-  stroke: var(--purple-900);
-  stroke-width: 2.8;
+  fill: var(--brainy-sky-soft);
+  stroke: var(--brainy-ink);
+  stroke-width: 2.5;
   transition:
-    fill 140ms ease,
-    stroke 140ms ease;
+    fill 150ms ease,
+    stroke 150ms ease;
 }
 
 .nodeGroup:hover .nodeShape {
-  fill: var(--purple-300);
+  fill: #c1e7f5;
 }
 
 /* Single clear active path highlight */

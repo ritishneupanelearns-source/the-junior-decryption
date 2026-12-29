@@ -2,7 +2,9 @@ import { Link, Route, Routes } from 'react-router-dom';
 import { BinaryPage } from '../features/binary';
 import { HomePage } from '../features/home';
 import { MorsePage } from '../features/morse';
+import { PaintPage } from '../features/paint';
 import { PasswordPage } from '../features/password';
+import { PomodoroPage } from '../features/pomodoro';
 import { APP_COPY, StateFeedback } from '../shared';
 
 function NotFoundPage() {
@@ -42,6 +44,8 @@ export function AppRoutes() {
       <Route path="/binary" element={<BinaryPage />} />
       <Route path="/morse" element={<MorsePage />} />
       <Route path="/password-labs" element={<PasswordPage />} />
+      <Route path="/paint-studio" element={<PaintPage />} />
+      <Route path="/pomodoro-timer" element={<PomodoroPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

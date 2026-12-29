@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import type { BrainyAssetKey } from '../assets/brainyAssets';
+import { BrainyArt } from './BrainyArt';
 import { SuperellipseButton } from './SuperellipseButton';
 import styles from './StateFeedback.module.css';
 
@@ -14,7 +16,13 @@ interface StateFeedbackProps {
 const BADGE_LABEL: Record<StateFeedbackProps['kind'], string> = {
   loading: 'Loading...',
   empty: 'Nothing Here Yet',
-  error: 'Oops! Check Input',
+  error: 'Let’s Check That',
+};
+
+const STATE_ART: Record<StateFeedbackProps['kind'], BrainyAssetKey> = {
+  loading: 'brainyPoint',
+  empty: 'studentThink',
+  error: 'brainyPoint',
 };
 
 export function StateFeedback({
@@ -31,6 +39,7 @@ export function StateFeedback({
       role={kind === 'error' ? 'alert' : 'status'}
       aria-live="polite"
     >
+      <BrainyArt asset={STATE_ART[kind]} decorative className={styles.art} />
       <span className={styles.pill}>{BADGE_LABEL[kind]}</span>
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.description}>{description}</p>

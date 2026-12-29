@@ -1,3 +1,4 @@
+import { useBackdropFocus } from '../../../shared';
 import { getBitSlots, type BitValue } from '../logic/binaryMath';
 import type {
   BinaryMode,
@@ -35,6 +36,15 @@ export function SwitchBoard({
   const slots = getBitSlots(bits);
   const allOff = bits.every((bit) => bit === 0);
   const isInteractive = mode !== 'decode' && !locked;
+  const focusRef = useBackdropFocus<HTMLElement>(
+    attemptStatus === 'hint' || attemptStatus === 'correct',
+    {
+      color: attemptStatus === 'correct' ? '#16a34a' : '#d97706',
+      strength: attemptStatus === 'correct' ? 0.68 : 0.55,
+      radius: 210,
+      priority: 2,
+    },
+  );
 
   const hideDecimalInDecode =
     mode === 'decode' &&
@@ -46,7 +56,11 @@ export function SwitchBoard({
     decodeDirection === 'decimal-to-binary';
 
   return (
-    <section className="squircle-shadow-wrap" aria-label="Binary Switchboard and Output">
+    <section
+      ref={focusRef}
+      className="squircle-shadow-wrap"
+      aria-label="Binary Switchboard and Output"
+    >
       <div className={`squircle-card ${styles.board}`}>
         {/* Single Big Answer + Sum directly above the switches */}
         <div className={styles.readoutBar} aria-live="polite">

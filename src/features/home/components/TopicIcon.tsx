@@ -118,6 +118,67 @@ const ICON_RENDERERS: Record<ModuleIconId, () => JSX.Element> = {
       />
     </svg>
   ),
+  'paint-studio': () => (
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
+      <rect
+        x="14"
+        y="10"
+        width="68"
+        height="44"
+        rx="12"
+        fill="#21103d"
+        stroke="#8347e5"
+        strokeWidth="3"
+      />
+      <path
+        d="M24 42 Q40 16 58 34 T74 22"
+        fill="none"
+        stroke="#f59e0b"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <circle cx="74" cy="22" r="5" fill="#22c55e" />
+    </svg>
+  ),
+  'pomodoro-timer': () => (
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
+      <rect
+        x="20"
+        y="6"
+        width="56"
+        height="52"
+        rx="18"
+        fill="#fff5f2"
+        stroke="#c84327"
+        strokeWidth="3"
+      />
+      <circle cx="48" cy="34" r="16" fill="none" stroke="#f3c8be" strokeWidth="4" />
+      <path
+        d="M48 18 A16 16 0 1 1 33.5 40.5"
+        fill="none"
+        stroke="#c84327"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M48 27 V34 L53 37"
+        fill="none"
+        stroke="#21103d"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <line
+        x1="42"
+        y1="12"
+        x2="54"
+        y2="12"
+        stroke="#c84327"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  ),
 };
 
 export function TopicIcon({ icon }: { icon: ModuleIconId }) {
