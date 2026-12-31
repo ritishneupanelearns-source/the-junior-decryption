@@ -1,48 +1,32 @@
 import { expect, test } from '@playwright/test';
 
-test('kid can open Password Labs, build a strong passphrase, solve Make/Decode, and view 360/768/1366 widths', async ({
+test('kid can build a strong password in Password Monster and check responsive widths', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.setViewportSize({ width: 1366, height: 800 });
   await page.goto('/');
 
-  await page.getByRole('link', { name: /password labs/i }).click();
-  await expect(page.getByRole('heading', { name: 'Password Labs' })).toBeVisible();
-  await expect(page.getByText('Hacker Crack Clock')).toBeVisible();
+  await page.getByRole('link', { name: /password monster/i }).click();
+  await expect(page.getByRole('heading', { name: 'Password Monster' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /sound off/i })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
 
-  // Build a strong passphrase without opening Help
-  await page.getByRole('button', { name: /safe passphrase/i }).click();
-  await expect(page.getByText(/unbreakable/i)).toBeVisible();
+  // Weak password -> monster munches
+  await page.getByRole('button', { name: /cat/i }).click();
+  await page.getByRole('button', { name: /feed the monster a strong password/i }).click();
+  await expect(page.getByText('Add one more word!')).toBeVisible();
 
-  // Toggle Hide/Show password characters
-  const input = page.getByLabel('Pretend password input');
-  await page.getByRole('button', { name: /^hide$/i }).click();
-  await expect(input).toHaveAttribute('type', 'password');
-  await page.getByRole('button', { name: /^show$/i }).click();
-  await expect(input).toHaveAttribute('type', 'text');
+  // Strong password -> monster cannot bite it, star shown
+  await page.getByRole('button', { name: /moon/i }).click();
+  await page.getByRole('button', { name: /kite/i }).click();
+  await page.getByRole('button', { name: /^7$/i }).click();
+  await page.getByRole('button', { name: /^!$/i }).click();
+  await page.getByRole('button', { name: /feed the monster a strong password/i }).click();
+  await expect(page.getByLabel(/you earned a gold star/i)).toBeVisible();
 
-  // Help (?) opens guide & fun facts cleanly
-  await page.getByRole('button', { name: /help and fun facts/i }).click();
-  await expect(page.getByText('Fun Fact 1/6')).toBeVisible();
-  await page.getByRole('button', { name: /close help/i }).click();
-
-  // More expands presets, math bits, and history
-  await page.getByRole('button', { name: /more/i }).click();
-  await expect(page.getByLabel('Password math breakdown')).toBeVisible();
-
-  // Mode 2: Make
-  await page.getByRole('button', { name: /2\. make/i }).click();
-  await page.getByRole('button', { name: /safe passphrase/i }).click();
-  await page.getByRole('button', { name: /^check$/i }).click();
-  await expect(page.getByText(/cleanly beats this hacker challenge/i)).toBeVisible();
-
-  // Mode 3: Decode
-  await page.getByRole('button', { name: /3\. decode/i }).click();
-  await page.getByRole('button', { name: /common word or letter swap/i }).click();
-  await expect(page.getByText(/spot on!/i)).toBeVisible();
-
-  // Responsive overflow check at 1366px, 768px, 360px
-  for (const width of [1366, 768, 360]) {
+  for (const width of [1366, 768, 390]) {
     await page.setViewportSize({ width, height: 800 });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,

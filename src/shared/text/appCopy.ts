@@ -8,7 +8,7 @@ export const APP_COPY = {
   homeMascotMessage:
     'Explore fun challenges, flip real switches, send secret beeps, and build creative projects—no stress, just curiosity.',
   homeStartCta: 'Start learning →',
-  homeMetaLine: 'Ages 9+ • Learn at your own pace • No accounts needed',
+  homeMetaLine: 'Learn at your own pace • No accounts needed',
   emptyModulesTitle: 'No learning topics are unlocked yet',
   emptyModulesDescription:
     'Enable at least one module in the module registry to start learning.',

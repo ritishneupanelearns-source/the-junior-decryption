@@ -44,12 +44,12 @@ export const MODULE_REGISTRY: readonly LearningModuleMeta[] = [
   },
   {
     id: 'passwordLabs',
-    title: 'Password Labs',
-    tagline: 'Build unbreakable passwords and beat the hacker clock!',
-    whyItMatters: 'Strong passwords keep hackers out using smart length and variety.',
+    title: 'Password Monster',
+    tagline: 'Build a pretend password the silly monster cannot bite!',
+    whyItMatters: 'Long, silly pretend passwords keep real secrets safe.',
     route: '/password-labs',
     icon: 'password-labs',
-    badgeText: 'Crack Clock',
+    badgeText: 'Monster Game',
     enabled: featureFlags.passwordLabs,
   },
   // TODO(MOD-002): Enable once Clock & Compass module is implemented end-to-end.
@@ -87,12 +87,12 @@ export const MODULE_REGISTRY: readonly LearningModuleMeta[] = [
   },
   {
     id: 'paintStudio',
-    title: 'Simple Paint Panel',
-    tagline: 'Draw vector shapes, group them, and animate anything!',
-    whyItMatters: 'Tell stories with motion paths, layering, and timelines.',
+    title: 'Brainy Paint',
+    tagline: 'Draw, color, and stamp stars on clean white paper!',
+    whyItMatters: 'Simple drawing tools with zero clutter.',
     route: '/paint-studio',
     icon: 'paint-studio',
-    badgeText: 'Draw & Animate',
+    badgeText: 'Draw & Color',
     enabled: featureFlags.paintStudio,
   },
   {

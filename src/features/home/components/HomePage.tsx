@@ -37,15 +37,15 @@ const MODULE_VISUALS: Partial<Record<LearningModuleMeta['id'], ModuleVisual>> = 
   passwordLabs: {
     art: 'brainySafety',
     stageClass: styles.stageMint ?? '',
-    preview: 'otter-42-sky!  →  Strong',
-    cta: 'Test Passwords →',
-    levelTag: 'Online safety',
+    preview: '🐱 moon  kite  7  !',
+    cta: 'Play Monster →',
+    levelTag: 'Monster game',
   },
   paintStudio: {
     art: 'propPaintCup',
     stageClass: styles.stageLavender ?? '',
-    preview: 'Draw  →  Animate  →  Video',
-    cta: 'Open Studio →',
+    preview: 'Brush  •  Fill  •  Shapes',
+    cta: 'Open Paint →',
     levelTag: 'Creative lab',
   },
   pomodoroTimer: {

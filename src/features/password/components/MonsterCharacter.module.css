@@ -1,0 +1,139 @@
+.stage {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 26px;
+  background: var(--brainy-white);
+  border: 2.5px solid #d5dfe7;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.munching {
+  background: linear-gradient(180deg, #fff8f7 0%, #fdeceb 100%);
+  border-color: #e69a9b;
+}
+
+.blocked {
+  background: linear-gradient(180deg, #fffef6 0%, var(--brainy-mint) 100%);
+  border-color: #9ec066;
+}
+
+.bubble {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  align-content: start;
+}
+
+.statePill {
+  width: fit-content;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--brainy-purple-soft);
+  color: var(--brainy-purple-deep);
+  font-size: 0.9rem;
+  font-weight: 900;
+  border: 2px solid #d3c2e3;
+}
+
+.munching .statePill {
+  background: var(--brainy-white);
+  color: var(--brainy-coral-deep);
+  border-color: #e69a9b;
+}
+
+.blocked .statePill {
+  background: var(--brainy-white);
+  color: var(--brainy-mint-deep);
+  border-color: #9ec066;
+}
+
+.bubbleText {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--brainy-ink);
+}
+
+.artRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  width: 100%;
+}
+
+.monsterSvg {
+  width: min(210px, 78%);
+  height: auto;
+  transition: transform 200ms ease;
+}
+
+.munching .monsterSvg {
+  animation: monsterChomp 420ms ease-in-out 2;
+}
+
+.blocked .monsterSvg {
+  animation: monsterBounceBack 360ms ease-out 1;
+}
+
+.starBadge {
+  position: absolute;
+  top: 4px;
+  right: 8%;
+  display: grid;
+  justify-items: center;
+  padding: 8px 10px;
+  border-radius: 20px;
+  background: var(--brainy-white);
+  border: 2.5px solid #e6b83f;
+  box-shadow: var(--shadow-card);
+}
+
+.starImg {
+  width: 56px;
+  height: 70px;
+}
+
+.starText {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #7c4d00;
+}
+
+@keyframes monsterChomp {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.06, 0.94) rotate(-3deg);
+  }
+}
+
+@keyframes monsterBounceBack {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-10px) scale(0.95);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .munching .monsterSvg,
+  .blocked .monsterSvg {
+    animation: none;
+  }
+}

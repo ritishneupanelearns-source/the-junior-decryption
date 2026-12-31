@@ -19,6 +19,7 @@ import { drawStickerVector } from './assetStore';
 export interface RenderSceneOptions {
   viewport: ViewportState;
   artboard?: ArtboardSpec;
+  clipToArtboard?: boolean;
   transformOverrides?: Record<string, ObjectTransform>;
   glowById?: Record<string, number>;
   onionFrames?: readonly OnionGhostFrame[];
@@ -758,6 +759,13 @@ export function renderPaintScene(
 
   drawArtboardSurface(ctx, artboard);
 
+  ctx.save();
+  if (opts.clipToArtboard) {
+    ctx.beginPath();
+    ctx.roundRect(0, 0, artboard.width, artboard.height, 18);
+    ctx.clip();
+  }
+
   // Isolated non-glitching onion skin ghost frames before live scene layer
   if (opts.onionFrames && opts.onionFrames.length > 0) {
     for (const ghost of opts.onionFrames) {
@@ -774,6 +782,7 @@ export function renderPaintScene(
   if (opts.previewObject) {
     drawObjectNode(ctx, opts.previewObject, scene, opts);
   }
+  ctx.restore();
 
   if (opts.eraserBrushPreview && opts.eraserBrushPreview.points.length > 0) {
     const { points, radius } = opts.eraserBrushPreview;

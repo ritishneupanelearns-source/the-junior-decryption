@@ -4,7 +4,7 @@ import { AppProviders } from '../../../app/providers';
 import { HomePage } from '../components/HomePage';
 
 describe('HomePage', () => {
-  it('renders compact home with Learn Binary and Learn Morse Code unlocked and planned modules hidden', () => {
+  it('renders unlocked modules without age labels and keeps planned modules hidden', () => {
     render(
       <AppProviders>
         <HomePage />
@@ -12,6 +12,7 @@ describe('HomePage', () => {
     );
 
     expect(screen.getByText('The Junior Decrypter')).toBeInTheDocument();
+    expect(screen.queryByText(/9\+/)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /learn binary/i })).toHaveAttribute(
       'href',
       '/binary',
@@ -20,11 +21,11 @@ describe('HomePage', () => {
       'href',
       '/morse',
     );
-    expect(screen.getByRole('link', { name: /simple paint panel/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /password monster/i })).toHaveAttribute(
       'href',
-      '/paint-studio',
+      '/password-labs',
     );
-    expect(screen.getByRole('link', { name: /simple paint panel/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /brainy paint/i })).toHaveAttribute(
       'href',
       '/paint-studio',
     );
