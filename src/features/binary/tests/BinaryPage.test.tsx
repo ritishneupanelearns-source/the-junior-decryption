@@ -1,117 +1,81 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { AppProviders } from '../../../app/providers';
-import { createAppStore } from '../../../app/store';
 import { BinaryPage } from '../components/BinaryPage';
 
 function renderBinaryPage() {
-  const store = createAppStore();
-  return {
-    store,
-    ...render(
-      <AppProviders customStore={store}>
-        <BinaryPage />
-      </AppProviders>,
-    ),
-  };
+  return render(
+    <AppProviders>
+      <BinaryPage />
+    </AppProviders>,
+  );
 }
 
-describe('BinaryPage', () => {
-  it('renders unified header with Help (?) panel and collapsed More section', () => {
+describe("Brainy's Switch Lab (BinaryPage)", () => {
+  it('guides a kid through Story Steps starting with Make 1 and a Tap me pointer', () => {
     renderBinaryPage();
 
-    expect(screen.getByRole('heading', { name: 'Learn Binary' })).toBeInTheDocument();
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Brainy’s Switch Lab/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Make 1' })).toBeInTheDocument();
+    expect(screen.getByText('▲ Tap me')).toBeInTheDocument();
 
-    // Guide, how-to steps, and fun facts live inside Help (?)
-    fireEvent.click(screen.getByRole('button', { name: /help and fun facts/i }));
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByText('Why does Binary matter?')).toBeInTheDocument();
-    expect(screen.getByText('How Explore Mode Works')).toBeInTheDocument();
-    expect(screen.getByText('Fun Fact 1/5')).toBeInTheDocument();
+    // Flip switch 1 ON -> solves Step 1 (progressive reveal starts with 1 light!)
+    expect(screen.getAllByRole('switch')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('switch', { name: /key 1, value 1,/i }));
+    expect(screen.getAllByText(/1 dot/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('button', { name: /next one/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /close help/i }));
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    // Advance to Make 2 -> now reveals 2 lights (2 and 1)
+    fireEvent.click(screen.getByRole('button', { name: /next one/i }));
+    expect(screen.getByRole('heading', { name: 'Make 2' })).toBeInTheDocument();
+    expect(screen.getAllByRole('switch')).toHaveLength(2);
   });
 
-  it('numbers switches from the right (Key 1 on 1) and lets a kid make 5 right away', () => {
+  it('switches to 8-Bit Lab, shows all 8 switches (128..1), supports typing 42 & ASCII 65', () => {
     renderBinaryPage();
 
-    // Key 1 maps to value 1 (rightmost); Key 3 maps to value 4
-    const onesSwitch = screen.getByRole('switch', { name: /key 1, value 1,/i });
-    const foursSwitch = screen.getByRole('switch', { name: /key 3, value 4,/i });
-    const topLeftSwitch = screen.getByRole('switch', { name: /key 8, value 128,/i });
+    fireEvent.click(screen.getByRole('button', { name: /2\. 8-bit lab/i }));
+    expect(screen.getAllByRole('switch')).toHaveLength(8);
+    expect(
+      screen.getByRole('switch', { name: /key 8, value 128,/i }),
+    ).toBeInTheDocument();
 
-    expect(topLeftSwitch).toBeInTheDocument();
-    fireEvent.click(foursSwitch);
-    fireEvent.click(onesSwitch);
-
+    // Make 5 using switches 4 and 1
+    fireEvent.click(screen.getByRole('switch', { name: /key 3, value 4,/i }));
+    fireEvent.click(screen.getByRole('switch', { name: /key 1, value 1,/i }));
     expect(screen.getByText('4 + 1 = 5')).toBeInTheDocument();
-    expect(screen.getByText('00000101')).toBeInTheDocument();
 
-    // Keyboard shortcut '1' toggles value 1 from the right; 'r' resets
-    fireEvent.keyDown(window, { key: '1' });
-    expect(screen.getByText('00000100')).toBeInTheDocument();
-    fireEvent.keyDown(window, { key: 'r' });
-    expect(screen.getByText('00000000')).toBeInTheDocument();
-  });
+    // Preset Letter A (65) shows ASCII badge and Brainy message
+    fireEvent.click(screen.getByRole('button', { name: 'Letter A (65)' }));
+    expect(
+      screen.getAllByText(/Secret computer letter: "A"!/i).length,
+    ).toBeGreaterThanOrEqual(1);
 
-  it('keeps typing inputs inside More and normalizes leading zeros on blur', () => {
-    renderBinaryPage();
-
-    expect(screen.queryByLabelText('Decimal number input')).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /more/i }));
-    const decimalInput = screen.getByLabelText('Decimal number input');
-    fireEvent.change(decimalInput, { target: { value: '0042' } });
-
-    expect(screen.getByText('00101010')).toBeInTheDocument();
+    // Open Type a number drawer and enter 42
+    fireEvent.click(screen.getByRole('button', { name: /type a number/i }));
+    const decInput = screen.getByLabelText('Decimal number input');
+    fireEvent.change(decInput, { target: { value: '42' } });
     expect(screen.getByText('32 + 8 + 2 = 42')).toBeInTheDocument();
 
-    fireEvent.blur(decimalInput);
-    expect(decimalInput).toHaveValue('42');
-
-    fireEvent.change(decimalInput, { target: { value: '300' } });
+    // Out-of-range error
+    fireEvent.change(decInput, { target: { value: '300' } });
     expect(screen.getByRole('alert')).toHaveTextContent('255');
   });
 
-  it('completes Make and Decode modes in both directions', () => {
-    const { store } = renderBinaryPage();
+  it('supports keyboard keys 1–8 from the right and Help me / Quiz modes', () => {
+    renderBinaryPage();
 
-    fireEvent.click(screen.getByRole('button', { name: /2\. make/i }));
-    const target = store.getState().binary.targetNumber ?? 0;
-    expect(target).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: /2\. 8-bit lab/i }));
+    fireEvent.keyDown(window, { key: '3' }); // value 4
+    fireEvent.keyDown(window, { key: '1' }); // value 1
+    expect(screen.getByText('4 + 1 = 5')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /^hint$/i }));
-    expect(screen.getByText(/you have 0/i)).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'r' });
+    expect(screen.getByText('All lights are OFF = 0')).toBeInTheDocument();
 
-    const targetBits = target.toString(2).padStart(8, '0');
-    const switches = screen.getAllByRole('switch');
-    for (let i = 0; i < 8; i += 1) {
-      if (targetBits[i] === '1') {
-        const sw = switches[i];
-        if (sw) {
-          fireEvent.click(sw);
-        }
-      }
-    }
-
-    expect(store.getState().binary.solvedCount).toBe(1);
-    expect(screen.getByRole('button', { name: /next puzzle/i })).toBeInTheDocument();
-
-    // Switch to Decode: puzzle #2 alternates to decimal-to-binary
-    fireEvent.click(screen.getByRole('button', { name: /3\. decode/i }));
-    const decodeTarget = store.getState().binary.targetNumber ?? 0;
-    const direction = store.getState().binary.decodeDirection;
-
-    const answerInput = screen.getByLabelText('Decoded answer');
-    const expectedAnswer =
-      direction === 'decimal-to-binary'
-        ? decodeTarget.toString(2).padStart(8, '0')
-        : String(decodeTarget);
-
-    fireEvent.change(answerInput, { target: { value: expectedAnswer } });
-    fireEvent.click(screen.getByRole('button', { name: /check answer/i }));
-    expect(store.getState().binary.solvedCount).toBe(2);
+    fireEvent.click(screen.getByRole('button', { name: /3\. quiz/i }));
+    expect(screen.getByRole('button', { name: 'Help me' })).toBeInTheDocument();
   });
 });

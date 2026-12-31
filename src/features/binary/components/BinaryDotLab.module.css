@@ -1,0 +1,828 @@
+.page {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 16px;
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #cdf2e3 0%, #effbf5 62%, #fef8ea 100%);
+  font-family: var(--font-sans);
+  color: #192b3a;
+}
+
+.hills {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 185px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 900;
+  color: #192b3a;
+  flex: 1 1 200px;
+}
+
+.pillBtn {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2.5px solid #8fd1b5;
+  background: linear-gradient(180deg, #ffffff 0%, #f3fbf7 100%);
+  color: #192b3a;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #8fd1b5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pillBtn:hover {
+  transform: translateY(-1px);
+  border-color: #0f7479;
+}
+
+.pillBtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8fd1b5;
+}
+
+.soundOn {
+  border-color: #7ea639;
+  background: linear-gradient(180deg, #f3f9da 0%, #dff0a6 100%);
+  box-shadow: 0 3px 0 #7ea639;
+}
+
+.helpBtn {
+  border-color: #d9a738;
+  background: linear-gradient(180deg, #fff6d1 0%, #fdebbd 100%);
+  box-shadow: 0 3px 0 #d9a738;
+}
+
+.starRow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 78%);
+  border: 2px solid #b4e4cf;
+}
+
+/* Mode & Bit-Width Bar */
+.modeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modeGroup,
+.widthGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modeTab {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2.5px solid #9fd8c0;
+  background: #ffffff;
+  color: #192b3a;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #9fd8c0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.modeTabActive {
+  border-color: #0a585c;
+  background: linear-gradient(180deg, #169096 0%, #0f7479 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 0 #0a585c;
+}
+
+.widthBtn {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 2.5px solid #9fd8c0;
+  background: #ffffff;
+  color: #192b3a;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 2px 0 #9fd8c0;
+  cursor: pointer;
+}
+
+.widthBtnActive {
+  background: #fff3c4;
+  border-color: #192b3a;
+  box-shadow: 0 2px 0 #192b3a;
+}
+
+/* Main Layout */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* Left Brainy Guide */
+.brainyAside {
+  flex: 1 1 255px;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.speechBubble {
+  position: relative;
+  align-self: stretch;
+  background: #ffffff;
+  border: 3px solid #192b3a;
+  border-radius: 26px;
+  padding: 15px 18px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.32;
+  box-shadow: 0 5px 0 rgb(25 43 58 / 12%);
+}
+
+.speechTail {
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-right: 3px solid #192b3a;
+  border-bottom: 3px solid #192b3a;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.mascotFrame {
+  height: 225px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.mascotImg {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgb(25 43 58 / 16%));
+}
+
+.mascotCalm {
+  animation: mascotBob 3.2s ease-in-out infinite;
+}
+
+.mascotHappy {
+  animation: mascotPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.asideActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Right Main Machine */
+.main {
+  flex: 999 1 620px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Dot Counting Tray */
+.trayCard {
+  background: #ffffff;
+  border: 3px solid #b8e4cf;
+  border-radius: 28px;
+  padding: 16px 20px;
+  box-shadow: 0 6px 0 rgb(118 188 158 / 28%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.trayCardWin {
+  border-color: #f5b93b;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbe6 100%);
+  box-shadow: 0 6px 0 rgb(245 185 59 / 35%);
+}
+
+.trayCardWarn {
+  border-color: #ef6062;
+  background: linear-gradient(180deg, #ffffff 0%, #fff5f5 100%);
+}
+
+.trayTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.goalHeading {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 900;
+}
+
+.dotCounter {
+  font-size: 20px;
+  font-weight: 900;
+  background: #e2f7ec;
+  border: 2px solid #9fd8c0;
+  border-radius: 999px;
+  padding: 5px 16px;
+}
+
+.dotCounterWin {
+  background: #fff3c4;
+  border-color: #d99b1e;
+}
+
+.dotCounterWarn {
+  background: #fdeceb;
+  border-color: #ef6062;
+  color: #b3261e;
+}
+
+.dotField {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 7px;
+  min-height: 112px;
+  padding: 8px;
+  border-radius: 20px;
+  background: #f6fcf9;
+  border: 2px dashed #c8e8d8;
+}
+
+.dot {
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid #192b3a;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 16%);
+  animation: dotPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.dotOverflow {
+  border: 3.5px solid #b3261e;
+  box-shadow: 0 0 0 2px #fdeceb;
+}
+
+.dotDim {
+  opacity: 0.25;
+}
+
+.dotGlow {
+  transform: scale(1.18);
+  box-shadow: 0 0 10px rgb(25 43 58 / 32%);
+}
+
+.dotEmpty {
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px dashed #5f8a7a;
+}
+
+.emptyPrompt {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #537266;
+}
+
+.sumRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+}
+
+.sumText {
+  font-size: clamp(21px, 2.4vw, 27px);
+  font-weight: 900;
+}
+
+.letterBadge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #ede4ff;
+  border: 2px solid #8e6bab;
+  color: #3f2263;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* Aligned Binary Code Strip */
+.binaryStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 2px dashed #d3ebdf;
+}
+
+.stripLabel {
+  font-size: 15px;
+  font-weight: 900;
+  color: #3e6053;
+}
+
+.stripDigits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.stripBox {
+  width: 34px;
+  height: 36px;
+  border-radius: 10px;
+  border: 2px solid #9fd8c0;
+  background: #ffffff;
+  color: #516d62;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.stripBoxOn {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+  box-shadow: 0 2px 0 #192b3a;
+}
+
+/* Doubling Banner */
+.doubleBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #2f5b4a;
+}
+
+/* Lightbulb Switch Grid */
+.switchGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.switchCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.switchCard {
+  position: relative;
+  width: 126px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 6px 10px;
+  border-radius: 24px;
+  border: 3px solid #9fd8c0;
+  background: linear-gradient(180deg, #ffffff 0%, #f5fcf8 100%);
+  color: #192b3a;
+  box-shadow: 0 5px 0 #9fd8c0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+.switchCard:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #0f7479;
+}
+
+.switchCard:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #192b3a;
+}
+
+.switchCompact {
+  width: 82px;
+  padding: 10px 4px 8px;
+}
+
+.switchOn {
+  border: 4px solid #192b3a;
+  background: linear-gradient(180deg, #fff9d6 0%, #ffe694 100%);
+  box-shadow:
+    0 5px 0 #192b3a,
+    0 0 16px rgb(255 210 63 / 42%);
+}
+
+.switchGuide {
+  box-shadow:
+    0 5px 0 #0f7479,
+    0 0 0 4px rgb(15 116 121 / 35%);
+}
+
+.keyPill {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e9f5ef;
+  border: 1.5px solid #9fd8c0;
+  color: #35594a;
+  font-size: 11px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.bulbSvg {
+  width: 50px;
+  height: 50px;
+}
+
+.bulbCompact {
+  width: 38px;
+  height: 38px;
+}
+
+.bulbGlow {
+  filter: drop-shadow(0 0 8px rgb(255 194 28 / 75%));
+}
+
+.valueRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swatchDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #192b3a;
+  flex-shrink: 0;
+}
+
+.switchVal {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.switchCompact .switchVal {
+  font-size: 22px;
+}
+
+.wordPill {
+  font-size: 14px;
+  font-weight: 900;
+  background: #ffffff;
+  border: 2px solid #192b3a;
+  border-radius: 999px;
+  padding: 1px 11px;
+}
+
+.wordPillOn {
+  background: #192b3a;
+  color: #ffd23f;
+}
+
+.bitBig {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.switchCompact .bitBig {
+  font-size: 26px;
+}
+
+.tapSlot {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.tapBadge {
+  display: inline-block;
+  background: #192b3a;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 900;
+  animation: tapBob 0.9s ease-in-out infinite;
+}
+
+/* Quiz Answers & Next CTA */
+.quizRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.quizBtn {
+  min-width: 120px;
+  height: 70px;
+  border-radius: 22px;
+  border: 3.5px solid #192b3a;
+  background: #ffffff;
+  font-size: 32px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #192b3a;
+  cursor: pointer;
+}
+
+.quizBtn:hover {
+  background: #fff3c4;
+  transform: translateY(-2px);
+}
+
+.nextBtn {
+  align-self: center;
+  height: 64px;
+  padding: 0 38px;
+  border-radius: 999px;
+  border: 3px solid #0a585c;
+  background: linear-gradient(180deg, #169096 0%, #0f7479 100%);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #0a585c;
+  cursor: pointer;
+  animation: mascotPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Lab Extras (Presets & Type a Number) */
+.labTools {
+  background: rgb(255 255 255 / 92%);
+  border: 2.5px solid #b8e4cf;
+  border-radius: 24px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.presetRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.presetLabel {
+  font-size: 14px;
+  font-weight: 900;
+  color: #35594a;
+}
+
+.presetBtn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid #9fd8c0;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.presetBtn:hover {
+  background: #e2f7ec;
+  border-color: #0f7479;
+}
+
+.inputToggle {
+  align-self: flex-start;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px dashed #7bbfa3;
+  background: #f4fcf8;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.inputRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inputLabel {
+  font-size: 13px;
+  font-weight: 900;
+  color: #35594a;
+}
+
+.numInput {
+  height: 46px;
+  width: 150px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 2.5px solid #9fd8c0;
+  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 900;
+  color: #192b3a;
+}
+
+.errorNote {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  color: #b3261e;
+}
+
+/* Animations */
+@keyframes mascotBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1deg);
+  }
+}
+
+@keyframes mascotPop {
+  from {
+    transform: scale(0.7);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes dotPop {
+  from {
+    transform: scale(0.45);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tapBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 900px) {
+  .brainyAside {
+    max-width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .mascotFrame {
+    height: 120px;
+    margin-top: 0;
+  }
+
+  .speechBubble {
+    flex: 1 1 200px;
+    font-size: 17px;
+  }
+
+  .speechTail {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 10px;
+  }
+
+  .switchCard {
+    width: 78px;
+    padding: 10px 3px 8px;
+  }
+
+  .switchCompact {
+    width: 74px;
+  }
+
+  .switchVal {
+    font-size: 20px;
+  }
+
+  .bitBig {
+    font-size: 24px;
+  }
+
+  .stripBox {
+    width: 28px;
+    height: 32px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascotCalm,
+  .mascotHappy,
+  .dot,
+  .tapBadge,
+  .nextBtn {
+    animation: none;
+  }
+}
+
