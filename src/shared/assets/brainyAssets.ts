@@ -83,6 +83,27 @@ export const BRAINY_ASSETS = {
     sourceMaster: 'prof cm.png',
     defaultAlt: 'Professor robot sharing a tip',
   },
+  yakMonster: {
+    src: '/assets/brainy/yak-monster.webp',
+    width: 483,
+    height: 560,
+    sourceMaster: 'yak cm.png',
+    defaultAlt: 'A friendly fluffy horned yak monster waiting for a pretend password',
+  },
+  pinkYakFriends: {
+    src: '/assets/brainy/pink-yak-friends.webp',
+    width: 536,
+    height: 560,
+    sourceMaster: 'pink yak cm.png',
+    defaultAlt: 'Pink Brainy smiling beside the happy yak monster',
+  },
+  arRobot: {
+    src: '/assets/brainy/ar-robot.webp',
+    width: 456,
+    height: 520,
+    sourceMaster: 'AR cm.png',
+    defaultAlt: 'A cheerful red screen robot jumping with excitement',
+  },
 
   // Props & accents
   propSwitch: {

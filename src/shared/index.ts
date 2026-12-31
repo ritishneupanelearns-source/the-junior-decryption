@@ -3,6 +3,11 @@ export { MascotGuide, type MascotMood } from './ui/MascotGuide';
 export { LessonLayout } from './ui/LessonLayout';
 export { ModeSelectorBar, type ModeOption } from './ui/ModeSelectorBar';
 export { StateFeedback } from './ui/StateFeedback';
+export {
+  FlowingAuraBackdrop,
+  type AuraTheme,
+  type FlowingAuraBackdropProps,
+} from './ui/FlowingAuraBackdrop';
 export { ReadAloudButton } from './ui/ReadAloudButton';
 export { BrainyArt } from './ui/BrainyArt';
 export { BRAINY_ASSETS, type BrainyAssetKey } from './assets/brainyAssets';

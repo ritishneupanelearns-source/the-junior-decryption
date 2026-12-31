@@ -1,0 +1,200 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Base pastel canvases matching the Brainy UI Design Guide */
+.themeCreamCoral {
+  background: linear-gradient(155deg, #fef8ea 0%, #fff4e8 52%, #f4eff8 100%);
+  --orb-a: rgb(239 96 98 / 30%);
+  --orb-b: rgb(253 235 189 / 68%);
+  --orb-c: rgb(142 107 171 / 24%);
+  --orb-d: rgb(124 204 229 / 28%);
+  --line-a: rgb(239 96 98 / 26%);
+  --line-b: rgb(142 107 171 / 22%);
+}
+
+.themeMintMeadow {
+  background: linear-gradient(180deg, #d7f5e8 0%, #f1fcf6 58%, #fef8ea 100%);
+  --orb-a: rgb(27 162 168 / 26%);
+  --orb-b: rgb(124 204 229 / 36%);
+  --orb-c: rgb(229 239 189 / 58%);
+  --orb-d: rgb(253 235 189 / 50%);
+  --line-a: rgb(27 162 168 / 28%);
+  --line-b: rgb(124 204 229 / 30%);
+}
+
+.themeSandSky {
+  background: linear-gradient(160deg, #fef8ea 0%, #f9f2df 50%, #ebf7fb 100%);
+  --orb-a: rgb(253 235 189 / 72%);
+  --orb-b: rgb(124 204 229 / 34%);
+  --orb-c: rgb(27 162 168 / 22%);
+  --orb-d: rgb(239 96 98 / 18%);
+  --line-a: rgb(27 162 168 / 24%);
+  --line-b: rgb(217 167 56 / 28%);
+}
+
+.themeStudioPastel {
+  background: linear-gradient(135deg, #fef8ea 0%, #eaf7fb 52%, #f5eef9 100%);
+  --orb-a: rgb(124 204 229 / 32%);
+  --orb-b: rgb(253 235 189 / 58%);
+  --orb-c: rgb(142 107 171 / 24%);
+  --orb-d: rgb(229 239 189 / 46%);
+  --line-a: rgb(142 107 171 / 22%);
+  --line-b: rgb(27 162 168 / 22%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(68px);
+  will-change: transform;
+}
+
+.orbOne {
+  width: min(52vw, 560px);
+  height: min(52vw, 560px);
+  top: -140px;
+  left: -100px;
+  background: radial-gradient(circle, var(--orb-a) 0%, transparent 72%);
+  animation: driftA 20s ease-in-out infinite;
+}
+
+.orbTwo {
+  width: min(48vw, 520px);
+  height: min(48vw, 520px);
+  top: -80px;
+  right: -120px;
+  background: radial-gradient(circle, var(--orb-b) 0%, transparent 72%);
+  animation: driftB 24s ease-in-out infinite;
+}
+
+.orbThree {
+  width: min(46vw, 490px);
+  height: min(46vw, 490px);
+  bottom: -140px;
+  left: 16%;
+  background: radial-gradient(circle, var(--orb-c) 0%, transparent 72%);
+  animation: driftC 22s ease-in-out infinite;
+}
+
+.orbFour {
+  width: min(42vw, 440px);
+  height: min(42vw, 440px);
+  bottom: -100px;
+  right: 8%;
+  background: radial-gradient(circle, var(--orb-d) 0%, transparent 72%);
+  animation: driftA 27s ease-in-out infinite reverse;
+}
+
+/* Flowing edge lines */
+.ribbons {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ribbon {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 22 14;
+  animation: lineFlow 28s linear infinite;
+}
+
+.ribbonTop {
+  stroke: var(--line-a);
+}
+
+.ribbonTopAlt {
+  stroke: var(--line-b);
+  stroke-width: 2;
+  stroke-dasharray: 10 18;
+  animation-duration: 36s;
+  animation-direction: reverse;
+}
+
+.ribbonBottom {
+  stroke: var(--line-b);
+}
+
+.ribbonBottomAlt {
+  stroke: var(--line-a);
+  stroke-width: 2;
+  stroke-dasharray: 14 20;
+  animation-duration: 32s;
+  animation-direction: reverse;
+}
+
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 185px;
+  animation: hillBreathe 16s ease-in-out infinite;
+}
+
+@keyframes driftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(70px, 46px, 0) scale(1.1);
+  }
+}
+
+@keyframes driftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-64px, 58px, 0) scale(1.08);
+  }
+}
+
+@keyframes driftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(52px, -42px, 0) scale(1.12);
+  }
+}
+
+@keyframes lineFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -360;
+  }
+}
+
+@keyframes hillBreathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbOne,
+  .orbTwo,
+  .orbThree,
+  .orbFour,
+  .ribbon,
+  .hills {
+    animation: none;
+  }
+}

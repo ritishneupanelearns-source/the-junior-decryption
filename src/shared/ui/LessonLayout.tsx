@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { BRAINY_ASSETS, type BrainyAssetKey } from '../assets/brainyAssets';
+import { type BrainyAssetKey } from '../assets/brainyAssets';
 import { APP_COPY } from '../text/appCopy';
 import { BrainyArt } from './BrainyArt';
+import { FlowingAuraBackdrop, type AuraTheme } from './FlowingAuraBackdrop';
 import { MascotGuide, type MascotMood } from './MascotGuide';
 import { ModeSelectorBar, type ModeOption } from './ModeSelectorBar';
 import styles from './LessonLayout.module.css';
@@ -42,6 +43,13 @@ const BACKDROP_BASE_COLOR: Partial<Record<BrainyAssetKey, string>> = {
   bgCreamCoral: '#fef8ea',
   bgSandWave: '#fdebbd',
   bgStoneMint: '#f0ebe8',
+};
+
+const BACKDROP_AURA_THEME: Partial<Record<BrainyAssetKey, AuraTheme>> = {
+  bgCreamWave: 'cream-coral',
+  bgCreamCoral: 'cream-coral',
+  bgSandWave: 'sand-sky',
+  bgStoneMint: 'mint-meadow',
 };
 
 export function LessonLayout<TMode extends string>({
@@ -94,14 +102,12 @@ export function LessonLayout<TMode extends string>({
     };
   }, [helpOpen]);
 
-  const bgUrl = BRAINY_ASSETS[themeBackdrop].src;
   const bgColor = BACKDROP_BASE_COLOR[themeBackdrop] ?? '#fef8ea';
+  const auraTheme = BACKDROP_AURA_THEME[themeBackdrop] ?? 'sand-sky';
 
   return (
-    <div
-      className={styles.backdropWrap}
-      style={{ backgroundImage: `url("${bgUrl}")`, backgroundColor: bgColor }}
-    >
+    <div className={styles.backdropWrap} style={{ backgroundColor: bgColor }}>
+      <FlowingAuraBackdrop theme={auraTheme} />
       <main className={styles.page}>
         {/* 1. Top Bar: Back, Brand/Title, Help ? */}
         <header className={styles.header}>

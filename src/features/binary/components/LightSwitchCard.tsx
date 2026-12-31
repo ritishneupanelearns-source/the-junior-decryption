@@ -58,12 +58,7 @@ export function LightSwitchCard({
             stroke="#192B3A"
             strokeWidth="1.6"
           />
-          <path
-            d="M9 21h6"
-            stroke="#192B3A"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
+          <path d="M9 21h6" stroke="#192B3A" strokeWidth="2" strokeLinecap="round" />
           {on ? (
             <path
               d="M12 5.5v2M7.5 8.5l1.3 1.3M16.5 8.5l-1.3 1.3"
@@ -96,4 +91,3 @@ export function LightSwitchCard({
     </div>
   );
 }
-

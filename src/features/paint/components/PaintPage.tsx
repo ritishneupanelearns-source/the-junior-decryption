@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Minus, Plus, Undo2, Volume2, VolumeX, X } from 'lucide-react';
-import { useBackdropDisabled } from '../../../shared';
+import { FlowingAuraBackdrop, useBackdropDisabled } from '../../../shared';
 import {
   CHEER_MESSAGES,
   TAP_BRAINY_MESSAGES,
@@ -1332,6 +1332,7 @@ export function PaintPage() {
 
   return (
     <div className={styles.page}>
+      <FlowingAuraBackdrop theme="studio-pastel" />
       <header ref={headerRef} className={styles.header}>
         <Link to="/" className={styles.backBtn}>
           ← Back

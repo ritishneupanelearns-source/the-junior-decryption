@@ -1,106 +1,212 @@
 .stage {
   display: grid;
   justify-items: center;
-  align-content: center;
-  gap: 12px;
-  padding: 18px;
-  border-radius: 26px;
-  background: var(--brainy-white);
-  border: 2.5px solid #d5dfe7;
-  box-shadow: var(--shadow-card);
+  align-content: space-between;
+  gap: 14px;
+  padding: 22px 20px 20px;
+  border-radius: 28px;
+  background: rgb(255 255 255 / 86%);
+  backdrop-filter: blur(14px);
+  border: 2px solid rgb(255 255 255 / 92%);
+  box-shadow:
+    0 14px 30px rgb(25 43 58 / 10%),
+    inset 0 1px 0 rgb(255 255 255 / 95%);
   text-align: center;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .munching {
-  background: linear-gradient(180deg, #fff8f7 0%, #fdeceb 100%);
-  border-color: #e69a9b;
+  background: linear-gradient(
+    180deg,
+    rgb(255 248 247 / 92%) 0%,
+    rgb(253 236 235 / 94%) 100%
+  );
+  border-color: rgb(239 96 98 / 45%);
+  box-shadow:
+    0 16px 34px rgb(239 96 98 / 18%),
+    inset 0 1px 0 #ffffff;
 }
 
 .blocked {
-  background: linear-gradient(180deg, #fffef6 0%, var(--brainy-mint) 100%);
-  border-color: #9ec066;
+  background: linear-gradient(
+    180deg,
+    rgb(255 254 246 / 92%) 0%,
+    rgb(229 239 189 / 92%) 100%
+  );
+  border-color: rgb(158 192 102 / 65%);
+  box-shadow:
+    0 16px 36px rgb(121 163 61 / 20%),
+    inset 0 1px 0 #ffffff;
 }
 
 .bubble {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   justify-items: center;
   align-content: start;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 88%);
+  border: 2px solid rgb(25 43 58 / 10%);
+  box-shadow: 0 4px 12px rgb(25 43 58 / 7%);
 }
 
 .statePill {
   width: fit-content;
-  min-height: 34px;
+  min-height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 4px 16px;
   border-radius: 999px;
-  background: var(--brainy-purple-soft);
+  background: linear-gradient(180deg, #f3ecfa 0%, #e7dbf4 100%);
   color: var(--brainy-purple-deep);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 900;
-  border: 2px solid #d3c2e3;
+  border: 1.5px solid #cbb7de;
 }
 
 .munching .statePill {
-  background: var(--brainy-white);
+  background: linear-gradient(180deg, #fff5f5 0%, #fde6e6 100%);
   color: var(--brainy-coral-deep);
-  border-color: #e69a9b;
+  border-color: #e89fa0;
 }
 
 .blocked .statePill {
-  background: var(--brainy-white);
+  background: linear-gradient(180deg, #f9fdf0 0%, #e7f3c8 100%);
   color: var(--brainy-mint-deep);
   border-color: #9ec066;
 }
 
 .bubbleText {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
+  line-height: 1.35;
   color: var(--brainy-ink);
 }
 
+/* 3D Character Stage */
 .artRow {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  min-height: 170px;
+  min-height: 230px;
   width: 100%;
+  padding-bottom: 18px;
+  perspective: 700px;
 }
 
-.monsterSvg {
-  width: min(210px, 78%);
-  height: auto;
-  transition: transform 200ms ease;
+.pedestalGlow {
+  position: absolute;
+  bottom: 24px;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(253 235 189 / 68%) 0%,
+    rgb(124 204 229 / 28%) 52%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
 }
 
-.munching .monsterSvg {
+.munching .pedestalGlow {
+  background: radial-gradient(
+    circle,
+    rgb(239 96 98 / 34%) 0%,
+    rgb(253 235 189 / 45%) 55%,
+    transparent 76%
+  );
+}
+
+.blocked .pedestalGlow {
+  background: radial-gradient(
+    circle,
+    rgb(255 210 63 / 44%) 0%,
+    rgb(229 239 189 / 52%) 56%,
+    transparent 76%
+  );
+}
+
+.groundShadow {
+  position: absolute;
+  bottom: 10px;
+  width: 158px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(25 43 58 / 24%) 0%,
+    rgb(25 43 58 / 8%) 55%,
+    transparent 78%
+  );
+  pointer-events: none;
+  animation: shadowBreathe 3.4s ease-in-out infinite;
+}
+
+.characterWrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: yakFloat 3.4s ease-in-out infinite;
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stage:hover .characterWrap {
+  transform: translateY(-6px) rotateY(-4deg) scale(1.03);
+}
+
+.monsterImg {
+  width: auto;
+  height: 205px;
+  max-width: 100%;
+  object-fit: contain;
+  user-select: none;
+  /* Layered soft drop-shadow gives crisp 3D sticker pop off the open canvas */
+  filter: drop-shadow(0 16px 18px rgb(25 43 58 / 20%))
+    drop-shadow(0 4px 6px rgb(25 43 58 / 12%));
+}
+
+.munching .characterWrap {
   animation: monsterChomp 420ms ease-in-out 2;
 }
 
-.blocked .monsterSvg {
-  animation: monsterBounceBack 360ms ease-out 1;
+.blocked .characterWrap {
+  animation: monsterCheer 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
 }
 
 .starBadge {
   position: absolute;
-  top: 4px;
-  right: 8%;
+  top: 2px;
+  right: 4%;
+  z-index: 3;
   display: grid;
   justify-items: center;
-  padding: 8px 10px;
-  border-radius: 20px;
-  background: var(--brainy-white);
+  padding: 8px 12px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fffdf4 0%, #fff0b8 100%);
   border: 2.5px solid #e6b83f;
-  box-shadow: var(--shadow-card);
+  box-shadow:
+    0 10px 20px rgb(124 77 0 / 20%),
+    inset 0 1px 0 #ffffff;
+  animation: starPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .starImg {
-  width: 56px;
-  height: 70px;
+  width: 48px;
+  height: 60px;
+  filter: drop-shadow(0 4px 6px rgb(124 77 0 / 24%));
 }
 
 .starText {
@@ -109,31 +215,67 @@
   color: #7c4d00;
 }
 
+@keyframes yakFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes shadowBreathe {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(0.84);
+    opacity: 0.62;
+  }
+}
+
 @keyframes monsterChomp {
   0%,
   100% {
     transform: scale(1) rotate(0deg);
   }
   50% {
-    transform: scale(1.06, 0.94) rotate(-3deg);
+    transform: scale(1.09, 0.9) rotate(-4deg) translateY(4px);
   }
 }
 
-@keyframes monsterBounceBack {
+@keyframes monsterCheer {
   0% {
-    transform: translateY(0) scale(1);
+    transform: translateY(0) scale(0.95);
   }
-  45% {
-    transform: translateY(-10px) scale(0.95);
+  50% {
+    transform: translateY(-16px) scale(1.06);
   }
   100% {
     transform: translateY(0) scale(1);
   }
 }
 
+@keyframes starPop {
+  from {
+    transform: scale(0.5) rotate(-14deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .munching .monsterSvg,
-  .blocked .monsterSvg {
+  .characterWrap,
+  .groundShadow,
+  .munching .characterWrap,
+  .blocked .characterWrap,
+  .starBadge {
     animation: none;
   }
 }

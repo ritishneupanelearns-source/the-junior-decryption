@@ -1,10 +1,10 @@
 .page {
   min-height: 100dvh;
   box-sizing: border-box;
-  padding: 16px;
+  padding: 18px 20px;
   position: relative;
   overflow-x: hidden;
-  background: linear-gradient(180deg, #cdf2e3 0%, #effbf5 62%, #fef8ea 100%);
+  background: linear-gradient(180deg, #d7f5e8 0%, #f1fcf6 58%, #fef8ea 100%);
   font-family: var(--font-sans);
   color: #192b3a;
 }
@@ -46,26 +46,29 @@
 }
 
 .pillBtn {
-  height: 46px;
-  padding: 0 18px;
+  height: 48px;
+  padding: 0 22px;
   border-radius: 999px;
-  border: 2.5px solid #8fd1b5;
-  background: linear-gradient(180deg, #ffffff 0%, #f3fbf7 100%);
+  border: 2px solid rgb(25 43 58 / 12%);
+  background: linear-gradient(180deg, #ffffff 0%, #eef9f4 100%);
   color: #192b3a;
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 900;
-  box-shadow: 0 3px 0 #8fd1b5;
+  box-shadow:
+    0 6px 14px rgb(25 43 58 / 8%),
+    0 3px 0 #8fd1b5,
+    inset 0 1.5px 0 #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
   touch-action: manipulation;
   transition:
-    transform 120ms ease,
-    box-shadow 120ms ease;
+    transform 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .pillBtn:hover {
@@ -117,24 +120,38 @@
 }
 
 .modeTab {
-  height: 46px;
-  padding: 0 18px;
+  height: 48px;
+  padding: 0 22px;
   border-radius: 999px;
-  border: 2.5px solid #9fd8c0;
-  background: #ffffff;
+  border: 2px solid rgb(25 43 58 / 12%);
+  background: linear-gradient(180deg, #ffffff 0%, #f1faf6 100%);
   color: #192b3a;
   font-size: 16px;
   font-weight: 900;
-  box-shadow: 0 3px 0 #9fd8c0;
+  box-shadow:
+    0 6px 12px rgb(25 43 58 / 7%),
+    0 3px 0 #9fd8c0,
+    inset 0 1.5px 0 #ffffff;
   cursor: pointer;
   touch-action: manipulation;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.modeTab:hover {
+  transform: translateY(-1px);
+  border-color: #0f7479;
 }
 
 .modeTabActive {
   border-color: #0a585c;
-  background: linear-gradient(180deg, #169096 0%, #0f7479 100%);
+  background: linear-gradient(180deg, #1aa7ae 0%, #0e7378 100%);
   color: #ffffff;
-  box-shadow: 0 3px 0 #0a585c;
+  box-shadow:
+    0 8px 18px rgb(14 115 120 / 26%),
+    0 3px 0 #0a585c,
+    inset 0 1.5px 0 rgb(255 255 255 / 30%);
 }
 
 .widthBtn {
@@ -200,20 +217,37 @@
 }
 
 .mascotFrame {
-  height: 225px;
+  position: relative;
+  height: 230px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   margin-top: 8px;
+  padding-bottom: 12px;
+  perspective: 700px;
+}
+
+.mascotFrame::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 132px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(25 43 58 / 20%) 0%, transparent 74%);
+  pointer-events: none;
 }
 
 .mascotImg {
+  position: relative;
+  z-index: 1;
   max-height: 100%;
   max-width: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgb(25 43 58 / 16%));
+  filter: drop-shadow(0 16px 18px rgb(25 43 58 / 20%))
+    drop-shadow(0 4px 6px rgb(25 43 58 / 12%));
 }
 
 .mascotCalm {
@@ -242,14 +276,17 @@
 
 /* Dot Counting Tray */
 .trayCard {
-  background: #ffffff;
-  border: 3px solid #b8e4cf;
+  background: rgb(255 255 255 / 86%);
+  backdrop-filter: blur(14px);
+  border: 2.5px solid rgb(255 255 255 / 92%);
   border-radius: 28px;
-  padding: 16px 20px;
-  box-shadow: 0 6px 0 rgb(118 188 158 / 28%);
+  padding: 20px 24px;
+  box-shadow:
+    0 14px 30px rgb(25 43 58 / 9%),
+    inset 0 1.5px 0 #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease;
@@ -634,13 +671,17 @@
 
 /* Lab Extras (Presets & Type a Number) */
 .labTools {
-  background: rgb(255 255 255 / 92%);
-  border: 2.5px solid #b8e4cf;
-  border-radius: 24px;
-  padding: 12px 16px;
+  background: rgb(255 255 255 / 84%);
+  backdrop-filter: blur(14px);
+  border: 2px solid rgb(255 255 255 / 92%);
+  border-radius: 26px;
+  padding: 16px 20px;
+  box-shadow:
+    0 12px 26px rgb(25 43 58 / 8%),
+    inset 0 1px 0 #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .presetRow {
@@ -825,4 +866,3 @@
     animation: none;
   }
 }
-

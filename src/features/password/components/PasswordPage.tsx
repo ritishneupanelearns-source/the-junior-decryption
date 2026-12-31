@@ -1,7 +1,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Circle, Star, Trash2, Volume2, VolumeX } from 'lucide-react';
-import { APP_COPY, BRAINY_ASSETS, BrainyArt, ReadAloudButton } from '../../../shared';
+import {
+  APP_COPY,
+  BrainyArt,
+  FlowingAuraBackdrop,
+  ReadAloudButton,
+  useBackdropDisabled,
+} from '../../../shared';
 import { playMonsterSound } from '../logic/monsterAudio';
 import {
   evaluateMonsterPassword,
@@ -25,6 +31,7 @@ import styles from './PasswordMonster.module.css';
  * Sound is OFF by default and no crack times, bits, or timers are shown.
  */
 export function PasswordPage() {
+  useBackdropDisabled(true);
   const [selectedTiles, setSelectedTiles] = useState<MonsterTile[]>([]);
   const [monsterState, setMonsterState] = useState<MonsterState>('waiting');
   const [soundOn, setSoundOn] = useState(false);
@@ -84,10 +91,8 @@ export function PasswordPage() {
   } ${MONSTER_SAFETY_MESSAGE}`;
 
   return (
-    <div
-      className={styles.backdrop}
-      style={{ backgroundImage: `url("${BRAINY_ASSETS.bgCreamWave.src}")` }}
-    >
+    <div className={styles.backdrop}>
+      <FlowingAuraBackdrop theme="cream-coral" />
       <main className={styles.page}>
         {/* Top Bar: all controls >= 64px */}
         <header className={styles.header}>

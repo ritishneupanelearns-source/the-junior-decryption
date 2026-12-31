@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Volume2, VolumeX } from 'lucide-react';
-import { BrainyArt, useBackdropDisabled } from '../../../shared';
+import { BrainyArt, FlowingAuraBackdrop, useBackdropDisabled } from '../../../shared';
 import { binaryAudio } from '../logic/binaryAudio';
 import {
   ALL_PLACE_VALUES,
@@ -395,15 +395,7 @@ export function BinaryPage() {
 
   return (
     <div className={styles.page}>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1200 200"
-        preserveAspectRatio="none"
-        className={styles.hills}
-      >
-        <path d="M0 90C200 20 380 150 620 100S1000 40 1200 90V200H0Z" fill="#B4E8D1" />
-        <path d="M0 150C260 90 500 200 780 140S1100 130 1200 150V200H0Z" fill="#8FDBBC" />
-      </svg>
+      <FlowingAuraBackdrop theme="mint-meadow" showHills />
 
       <div className={styles.inner}>
         <header className={styles.header}>
